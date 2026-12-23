@@ -1781,18 +1781,10 @@ body[data-loop=learn] #loopMode{margin:5px 0 0 -4px;padding:0 17px 0 13px;border
 body[data-loop=learn] #loopMode:before{content:'';display:inline-block;width:9px;height:9px;margin:0 7px 2px 3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
 body[data-loop=learn] #loopMode:after{display:none}
 body[data-loop=learn] #loopMode:active{background:#fff}
-/* A lesson landed: a green tick, drawn on once, and nothing to read. */
+/* A lesson passed: his name for it is green behind him, and there is nothing to read. */
 body[data-lesson-won] #loopCard{visibility:hidden!important}
-@keyframes tickIn{from{scale:.3;opacity:0}}
 /* The tutorial goes one way: three tricks, then the battle. No menu and no list of skills until then. */
 body[data-tutorial] #back{display:none}
-/* Between the last lesson and the first battle, while she is made ready behind it. */
-#firstBout{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:6px;background:#0a1022;color:#fff;text-align:center;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
-#firstBout.on{opacity:1;visibility:visible;transition:opacity .22s}
-#firstBout strong{font:italic 800 min(15vw,68px)/1 "Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif;letter-spacing:-.02em}
-#firstBout span{font:italic 700 min(7vw,30px)/1.2 "Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif;color:#8dffd6;animation:firstBout 1.1s ease-in-out infinite alternate}
-@keyframes firstBout{from{opacity:.45}}
-@media(prefers-reduced-motion:reduce){#firstBout span{animation:none!important}}
 
 /* From the winner to the menu: one short dip to dark, and the menu comes up out of it. */
 #battleOver{position:fixed;inset:0;z-index:40;background:#05080c;opacity:0;visibility:hidden;transition:opacity .34s ease-out,visibility 0s .34s}
