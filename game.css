@@ -22,6 +22,9 @@
 #film .dusk{background:linear-gradient(#0c0d0c66,#0c0d0c40 45%,#0c0d0ce0 80%,#0c0d0c)}
 #film .name{z-index:1;inset:auto 0 calc(max(5vh,env(safe-area-inset-bottom)) + 68px);text-align:center;white-space:nowrap;font:min(21.6vw,17vh)/.94 Match;letter-spacing:-.045em;text-indent:-.045em;color:#fff;text-shadow:none}
 #film .wait{z-index:1;inset:auto max(7vw,calc(50vw - 230px)) max(5vh,env(safe-area-inset-bottom));color:#fff;text-shadow:none}
+#film[data-ask] .wait{opacity:0;transition:opacity .2s}
+#loading .start{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;cursor:pointer;color:#fff;font:30px/1 Line;display:flex;align-items:flex-end;justify-content:center;padding:0 0 max(5vh,env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:firstAsk 1.1s .1s ease-in-out infinite alternate both}
+@keyframes firstAsk{from{opacity:.55}to{opacity:1}}
 #film .says{font:26px/1 Line}
 #film .line{position:relative;height:10px;margin:11px 0 0;border-radius:5px;overflow:hidden;background:#ffffff40}
 #film .line i{position:absolute;inset:0;border-radius:5px;background:#fff;transform:translateX(-100%);transition:transform var(--takes,.5s) cubic-bezier(.3,.4,.6,1)}
@@ -1778,6 +1781,18 @@ body[data-loop=learn] #loopMode{margin:5px 0 0 -4px;padding:0 17px 0 13px;border
 body[data-loop=learn] #loopMode:before{content:'';display:inline-block;width:9px;height:9px;margin:0 7px 2px 3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
 body[data-loop=learn] #loopMode:after{display:none}
 body[data-loop=learn] #loopMode:active{background:#fff}
+/* A lesson landed: a green tick, drawn on once, and nothing to read. */
+body[data-lesson-won] #loopCard{visibility:hidden!important}
+@keyframes tickIn{from{scale:.3;opacity:0}}
+/* The tutorial goes one way: three tricks, then the battle. No menu and no list of skills until then. */
+body[data-tutorial] #back{display:none}
+/* Between the last lesson and the first battle, while she is made ready behind it. */
+#firstBout{position:fixed;inset:0;z-index:40;display:grid;place-content:center;justify-items:center;gap:6px;background:#0a1022;color:#fff;text-align:center;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+#firstBout.on{opacity:1;visibility:visible;transition:opacity .22s}
+#firstBout strong{font:italic 800 min(15vw,68px)/1 "Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif;letter-spacing:-.02em}
+#firstBout span{font:italic 700 min(7vw,30px)/1.2 "Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif;color:#8dffd6;animation:firstBout 1.1s ease-in-out infinite alternate}
+@keyframes firstBout{from{opacity:.45}}
+@media(prefers-reduced-motion:reduce){#firstBout span{animation:none!important}}
 
 /* From the winner to the menu: one short dip to dark, and the menu comes up out of it. */
 #battleOver{position:fixed;inset:0;z-index:40;background:#05080c;opacity:0;visibility:hidden;transition:opacity .34s ease-out,visibility 0s .34s}
