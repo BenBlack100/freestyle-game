@@ -1,0 +1,46 @@
+/* The judges speak over the live court. No panel, only painted lettering. */
+body.judging #votes{display:none}
+#judges{position:fixed;inset:0;z-index:2;pointer-events:none;color:#fffef6;overflow:hidden}
+body.paused #judges{visibility:hidden}
+/* One judge has the picture, so there is one name in it. */
+#judges .notes>div{
+ position:absolute;left:0;right:0;top:63%;text-align:center;padding:0 5vw;
+ font:clamp(21px,2.4vw,32px)/1.12 Line,Arial,sans-serif;text-shadow:0 1px 2px #0c1016,0 0 8px #0c1016e0,0 0 18px #0c1016b0
+}
+#judges .notes>div[hidden]{display:none}
+#judges .notes :is(span,strong,small){display:block}
+#judges .notes strong{
+ font:clamp(72px,24vw,132px)/1 Match,Arial,sans-serif;letter-spacing:-.03em;margin:.04em 0 .06em;text-transform:uppercase;
+ -webkit-text-stroke:.07em #111821;paint-order:stroke fill;text-shadow:.02em .05em 0 #111821;white-space:nowrap;color:#fffef6
+}
+#judges .notes .long strong{font-size:clamp(44px,14vw,104px)}
+/* An edge of ink, so white words hold on a white badge or ball. */
+#judges .notes :is(span,small){-webkit-text-stroke:.16em #111821;paint-order:stroke fill}
+#judges .notes small{font-size:.92em;font-variant-numeric:tabular-nums}
+#judges .notes [data-side=you] strong{color:#45f2d1}
+#judges .notes [data-side=cpu] strong{color:#ff9a84}
+#judges .notes :is(strong,small){opacity:0;transform:scale(1.18)}
+#judges .notes small{transform:translateY(5px)}
+#judges .notes .said :is(strong,small){opacity:1;transform:none;transition:opacity .08s,transform .16s cubic-bezier(.2,.8,.3,1)}
+#judges .count{
+ position:absolute;left:0;right:0;top:max(15vh,92px);text-align:center;font:clamp(74px,13vh,150px)/1 Match,Arial,sans-serif;
+ color:#ffe352;-webkit-text-stroke:.09em #14161a;paint-order:stroke fill;transform:rotate(-5deg)
+}
+#judges .count.beat{animation:judgeBeat .26s ease-out}
+@keyframes judgeBeat{from{transform:rotate(-9deg) scale(1.32)}to{transform:rotate(-5deg) scale(1)}}
+#skipJudges{
+ position:absolute;pointer-events:auto;right:max(3vw,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));
+ min-width:64px;height:44px;background:none;font:600 17px/1 Line,Arial,sans-serif;color:#fff;text-shadow:0 1px 3px #000c
+}
+#skipJudges:hover{background:none;color:var(--lime)}
+.spoken{position:fixed;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:640px){#judges .count{top:60px;font-size:66px}}
+@media(max-height:480px){
+ #judges .count{top:52px;font-size:64px}
+ #judges .notes>div{top:auto;bottom:10px;left:52%;font-size:19px;text-align:left}
+ #judges .notes strong{font-size:64px}
+}
+@media(prefers-reduced-motion:reduce){
+ #judges .count.beat{animation:none}
+ #judges .notes .said :is(strong,small){transition:none}
+}

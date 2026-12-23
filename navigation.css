@@ -1,0 +1,117 @@
+/* The court and athlete supply the imagery. One transparent menu sits on it. */
+body[data-stage=home]:not(.preview) #home{
+ --mint:#8af5ca;--paper:#fcfcf8;--soft:#d3d7db;--inset:max(5.2vw,env(safe-area-inset-left));
+ --wide:44vw;--row:clamp(44px,7.4vh,68px);--say:clamp(21px,3.2vh,31px);--big:clamp(52px,12vh,112px);
+ display:block;isolation:isolate;-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ background:linear-gradient(90deg,rgba(10,13,15,.86),rgba(11,14,18,.66) 26%,rgba(12,15,17,.40) 44%,transparent 60%),
+ linear-gradient(0deg,rgba(5,8,12,.74),transparent 26%,transparent 82%,rgba(9,13,16,.32))
+}
+#home h1{position:absolute;top:max(5vh,env(safe-area-inset-top));left:var(--inset);font:clamp(27px,3.3vw,58px)/1 Match;margin:0;letter-spacing:-.035em}
+body[data-stage=home] header{z-index:7;right:max(4vw,env(safe-area-inset-right));top:max(4vh,env(safe-area-inset-top));justify-content:flex-end}
+body[data-stage=home] #cam{display:none}
+/* The level alone. How far to the next one is on the Player page. */
+body[data-stage=home]:not(:has(#destinations[data-group=player])) #xpMeter :is(small,i){display:none}
+body[data-stage=home] :is(#sound,#fullScreen,#headMore,#xpMeter){background:none}
+body[data-stage=home] header button{min-width:44px;height:44px}
+body[data-stage=home] #xpMeter :is(span,small),body[data-stage=home] #sound[data-start]::before{font:clamp(15px,1.15vw,20px)/1.1 Line!important;letter-spacing:.02em}
+
+/* ---- the list: everything there is to tap, standing on the bottom of the screen ---- */
+#destinations{
+ position:absolute;left:var(--inset);bottom:max(3.4vh,calc(env(safe-area-inset-bottom) + 4px));max-width:44vw;
+ display:flex;flex-direction:column;align-items:flex-start;color:var(--paper);text-shadow:0 1px 5px #080d13cc;
+ transition:opacity .6s ease,translate .7s cubic-bezier(.2,.7,.2,1),visibility 0s
+}
+/* A finger slides down the list to look through it. The list never scrolls. */
+#destinations,#destinations button{touch-action:none}
+#destinations[data-group=home] [data-in]:not([data-in~=home]),
+#destinations[data-group=meetup] [data-in]:not([data-in~=meetup]),
+#destinations[data-group=player] [data-in]:not([data-in~=player]),
+#destinations[data-group=battle] [data-in]:not([data-in~=battle]),
+#destinations[data-group=train] [data-in]:not([data-in~=train]),
+#destinations[data-group=run] [data-in]:not([data-in~=run]){display:none!important}
+#destinations button,#destinations select{background:none;border:0;border-radius:0;padding:0;margin:0;min-height:44px;min-width:44px;color:inherit;text-align:left;text-shadow:inherit}
+#destinations button:hover{background:none}
+#home :focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+#destinations .row{display:flex;align-items:center;gap:.8em;height:var(--row);min-width:min(42vw,190px);font:var(--say)/1 Line;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;transition:color .14s}
+#destinations .row[aria-current]{color:var(--mint)}
+#destinations i{display:none}
+/* One big word in each group, always in the same spot. Its arrow is part of it. */
+#battleGo{display:flex;align-items:center;margin-top:clamp(0px,.8vh,8px)}
+#destinations :is(#vs,.go){display:flex;align-items:center;gap:.16em;color:var(--mint);font:var(--big)/1 Match;letter-spacing:-.03em;text-transform:uppercase;height:calc(var(--big)*1.06)}
+#destinations #enterMode{width:calc(var(--big)*.9);height:calc(var(--big)*1.06);padding-left:calc(var(--big)*.16);display:grid;align-items:center;color:var(--mint)}
+:is(#enterMode,.go,#homeGoal b)::after,#menuBack::before{
+ content:'';flex:none;width:.92em;height:.71em;background:currentColor;
+ clip-path:polygon(0 44%,77% 44%,48% 11%,57% 2%,100% 50%,57% 98%,48% 89%,77% 56%,0 56%)
+}
+#enterMode::after{font-size:calc(var(--big)*.7)}
+#battleGo .go::after{width:.644em;height:.497em}
+@media(hover:hover){#battleGo:hover button{color:#fff!important}}
+:is(#battleNote,#homeDay){margin:0 0 2px;font:clamp(17px,2.3vh,22px)/1.2 Line;color:var(--soft)}
+#homeDay{text-shadow:inherit}
+/* The way back stands where the group's name is. A long name gets smaller, never cut. */
+#destinations #menuBack{--name:clamp(32px,6.2vh,58px);display:flex;align-items:center;gap:.34em;height:clamp(48px,7.6vh,72px);margin-left:-3px;font:min(var(--name),calc(var(--wide)/(var(--letters,8)*.47 + 1.3)))/1 Match;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap}
+#menuBack::before{rotate:180deg;font-size:.8em}
+
+/* ---- the settings: only what each is now. Place beside its light, rival beside their level ---- */
+#matchSetup{display:grid;grid-template-columns:auto auto;column-gap:34px;justify-content:start}
+#matchSetup .set{position:relative;display:flex;align-items:center;margin:0;padding:0;background:none;font:clamp(21px,3vh,28px)/1.1 Line;letter-spacing:.02em;height:clamp(46px,6.6vh,62px);min-width:44px;white-space:nowrap}
+#matchSetup .set[hidden]{display:none}
+#matchSetup label::before{all:unset;content:attr(data-now)}
+#matchSetup .set:not(#formats)::after{content:'';flex:none;width:7px;height:7px;margin-left:10px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+/* The rival opens the players, so that arrow points on. */
+#matchSetup #battleRival.set::after{transform:rotate(-45deg)}
+#matchSetup select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#matchSetup label:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+#matchSetup select option{background:#141414;color:#fff}
+#matchSetup #formats{grid-column:1/-1}
+#matchSetup #formats{gap:18px}
+#matchSetup #formats button{font:inherit;color:var(--soft)}
+#matchSetup #formats button[aria-pressed=true]{color:var(--mint)}
+
+/* ---- one quiet line: a mate waiting on the first screen, today's line or the goal in Meetup ---- */
+#selection{display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+#destinations #selection>*{
+ --type:"Avenir Next Condensed",Line,Arial,sans-serif;display:flex;align-items:center;width:auto;max-width:100%;min-height:44px;margin:0;padding:0;
+ font:italic 700 clamp(19px,2.6vh,24px)/1.12 var(--type);letter-spacing:0;color:#ffd658;text-align:left;text-wrap:balance;text-shadow:0 1px 3px #0a1022e6,0 0 12px #0a102299
+}
+#destinations #selection>[hidden]{display:none}
+/* One line says what to do next. Anything new that has just been won stands there first. */
+#homeNews:not([hidden])~#homeGoal,#selection:has(>#mateHome:not([hidden]))>#homeGoal{display:none!important}
+
+/* ---- somebody new: one big thing to do, and Battle is a choice like the others ---- */
+#destinations[data-new][data-group=home] #battleGo{order:-1;margin:0}
+#destinations[data-new][data-group=home] #openBattle{height:var(--row);font:var(--say)/1 Line;letter-spacing:.02em;color:inherit}
+#destinations[data-new][data-group=home] #openBattle::after{display:none}
+#destinations[data-new][data-group=home] #selection>#homeGoal{display:block;margin-top:clamp(0px,.8vh,8px);font-style:normal}
+#homeGoal :is(b,small){display:flex;align-items:center}
+#homeGoal b{gap:.3em;height:calc(var(--big)*1.06);font:var(--big)/1 Match;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:var(--mint)}
+#destinations #homeGoal b::after{width:.644em;height:.497em}
+#homeGoal small{min-height:34px;font:clamp(19px,2.6vh,25px)/1.1 Line;letter-spacing:.02em;color:var(--paper)}
+#destinations[data-new]:not([data-group=home]) #homeGoal{display:none}
+
+@media(orientation:portrait){
+ body[data-stage=home]:not(.preview) #home{
+  --inset:max(6vw,env(safe-area-inset-left));--wide:calc(100vw - 2*var(--inset));--row:clamp(44px,6.1vh,56px);--say:clamp(21px,3vh,26px);--big:clamp(50px,15.4vw,82px);
+  background:linear-gradient(0deg,#070d13f2,#080e14d6 24%,#0a1016a6 42%,transparent 62%,transparent 84%,#080d148c)
+ }
+ body[data-stage=home] header{top:max(14px,env(safe-area-inset-top))}
+ #home h1{top:max(21px,calc(env(safe-area-inset-top) + 6px));font-size:clamp(25px,7.2vw,42px)}
+ #destinations{max-width:calc(100vw - 2*var(--inset))}
+ /* His face has the screen to itself first. The menu waits for the pull back. */
+ #home.opening #destinations{opacity:0;visibility:hidden;translate:-14px 0;transition:none}
+ body[data-stage=home]:not(.preview) #home.opening{background:linear-gradient(0deg,#080d1438 0,transparent 26%,transparent 84%,#080d148c)}
+}
+@media(orientation:portrait) and (max-width:350px){#home h1{font-size:22px}}
+@media(orientation:landscape) and (max-height:540px){
+ body[data-stage=home]:not(.preview) #home{--row:44px;--say:20px;--big:clamp(44px,13vh,60px)}
+ #home h1{font-size:23px;top:3vh}
+ /* The level and its dots stand level with the name. */
+ body[data-stage=home] header{top:calc(3vh - 10px)}
+ #destinations{bottom:max(6px,env(safe-area-inset-bottom))}
+ #destinations #menuBack{height:44px;--name:30px}
+ #matchSetup .set{height:44px;font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){#destinations,#destinations .row{transition:none}}
+
+/* A small phone on its side has no room for the line as well as the choices. */
+@media(max-height:360px){#destinations[data-group=home]:not([data-new]) #selection>#homeGoal{display:none!important}}

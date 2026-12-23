@@ -1,0 +1,51 @@
+/* The two wings and the shield (score.ts). The old numbers stay in the page, unseen, for readers and checks. */
+body #board{display:block;left:0;right:0;width:auto;height:0;top:max(10px,env(safe-area-inset-top));transform:none;text-align:left}
+body #board>:not(#scoreLook),body #board>* :not(#scoreLook *){visibility:hidden}
+#scoreLook{position:absolute;top:0;left:50%;width:var(--wide);transform:translateX(-50%);--ink:#0b1020;--paper:#fffef8;--fire:#ff6a1a;--hot:#ffd658;--you:#3d8bff;--them:#ff6a4d}
+#scoreLook .heat{fill:none;stroke:var(--fire);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dasharray .35s ease-out}
+#scoreLook [data-full=true] .heat{stroke:var(--hot)}
+#scoreLook svg{display:block;width:100%;overflow:visible}
+#scoreLook .side{filter:drop-shadow(0 2px 3px #0a102259)}
+#scoreLook :is(.lift,.kick,.mark,.clock,.run,.shield){transform-box:fill-box;transform-origin:center}
+#scoreLook text{font-family:Match,Arial,sans-serif;text-anchor:middle;font-variant-numeric:tabular-nums;fill:var(--paper)}
+#scoreLook .name{font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+#scoreLook .flame.out{fill:var(--fire)}#scoreLook .flame.in{fill:var(--hot)}
+#scoreLook .panel{font:600 13px Line,Arial,sans-serif;letter-spacing:.03em;paint-order:stroke;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round}
+#scoreLook .run{font-size:21px;fill:var(--hot);paint-order:stroke;stroke:var(--ink);stroke-width:4px;stroke-linejoin:round}
+#scoreLook .mark{fill:#0b1020b3;stroke:#fffef8a6;stroke-width:1.1;transition:fill .2s}
+#scoreLook .s0 .mark.on{fill:var(--you);stroke:var(--ink)}#scoreLook .s1 .mark.on{fill:var(--them);stroke:var(--ink)}
+#scoreLook svg[data-judged=false] :is(.panel,.marks){display:none}
+#scoreLook .digits{font-size:46px;letter-spacing:-.02em}#scoreLook .digits.word{font-size:25px;text-transform:uppercase}
+#scoreLook .lift{transition:transform .34s cubic-bezier(.3,1.5,.5,1)}
+#scoreLook :is(.wing,.name,.points,.shield,.digits){transition:fill .16s}
+#scoreLook .clock .shield{transition:fill .16s,transform .2s}
+
+.lookA .under{fill:#7f8cb0;transform:translateY(4.5px)}.lookA .wing{fill:#25304f}
+#scoreLook .lookA .points{font-size:34px}
+.lookA .lift{transform:scale(.93)}
+.lookA[data-side="0"] .s0 .lift,.lookA[data-side="1"] .s1 .lift{transform:translateY(-1px) scale(1.06)}
+.lookA[data-side="0"] .s0 .wing,.lookA[data-side="1"] .s1 .wing{fill:var(--paper)}
+.lookA[data-side="0"] .s0 .under{fill:var(--you)}.lookA[data-side="1"] .s1 .under{fill:var(--them)}
+#scoreLook .lookA[data-side="0"] .s0 :is(.name,.points),#scoreLook .lookA[data-side="1"] .s1 :is(.name,.points){fill:var(--ink)}
+.lookA .shield{fill:var(--ink);stroke:var(--paper);stroke-width:3;stroke-linejoin:round}
+
+/* The last seconds: the frame closes in on a bigger number. */
+#scoreLook [data-hurry="1"] .shield{fill:var(--hot)}#scoreLook [data-hurry="2"] .shield{fill:#ff4b2e;transform:scale(.9)}
+#scoreLook .lookA[data-hurry="1"] .digits{fill:var(--ink)}
+#scoreLook .digits{transition:font-size .2s,fill .16s}
+#scoreLook .lookA[data-hurry="2"] .digits{font-size:54px}
+
+body #board #turnClock{position:absolute;left:50%;top:0;width:76px;height:80px;margin:0 0 0 -38px;opacity:0!important}
+body #board #turnClock:enabled{visibility:visible}
+body[data-breaker=flight] #scoreLook :is(.side,.panel){opacity:0}
+#scoreLook :is(.side,.panel){transition:opacity .22s}
+@media(orientation:portrait) and (max-width:650px){
+ body[data-stage=live]:not(.paused):has(#board:not([hidden])) header{top:calc(max(10px,env(safe-area-inset-top)) - 2px);left:6px;right:6px}
+ body[data-stage=live]:not(.paused):has(#board:not([hidden])) header #cam{margin-right:auto}
+}
+@media(orientation:portrait) and (min-width:351px) and (max-width:650px){body.rounds[data-stage=live]:not([data-breaker=after]) #call{top:calc(max(10px,env(safe-area-inset-top)) + 120px)}}
+body #scoreLook{--wide:min(252px,100vw - 108px)}
+@media(orientation:landscape) and (max-height:510px){
+ body #board{top:max(6px,env(safe-area-inset-top))}
+ body #scoreLook{--wide:212px}
+}

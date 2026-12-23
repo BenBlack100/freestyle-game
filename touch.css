@@ -1,0 +1,121 @@
+/* Keep the timing bar and trick controls on the same grid. */
+footer{
+ --paper:#f6f5ef;--key:#121414;--quiet:#a6ada9;--live:#8af5ca;
+ --lime:var(--live);--ink:var(--key);--shade:var(--key);
+ color:var(--paper);gap:6px
+}
+footer nav{gap:1px;background:#444746}
+footer nav button{
+ clip-path:none;transform:none;box-shadow:none;border:0;border-radius:0;
+ font:16px/1 Line;letter-spacing:.015em;height:46px;color:var(--paper);
+ background:var(--key);scale:1
+}
+footer nav b{
+ width:auto;height:auto;font:13px/1 Line;font-variant-numeric:tabular-nums;
+ color:var(--quiet);border:0;transform:none
+}
+.onbeat footer nav button:not(.sel){background:var(--key);border:0;color:var(--paper)}
+footer nav button:is(:disabled,.locked:disabled):not(.sel),
+.onbeat footer nav button:disabled:not(.sel){background:var(--key);color:var(--quiet);opacity:1}
+@media(hover:none){
+ footer nav button:hover:not(:disabled,.sel,[data-flick],:active){background:var(--key)}
+}
+@media(hover:hover){
+ footer nav button:hover:not(:disabled,.sel){color:var(--key);background:var(--paper)}
+}
+footer nav button:is(.sel,[data-flick],:enabled:active),footer nav button.sel:hover:not(:disabled),
+.onbeat footer nav button:is([data-flick],:enabled:active){
+ color:var(--key);background:var(--live);opacity:1
+}
+footer nav button:is(.sel,:active,:hover) b{color:inherit}
+footer nav button:focus-visible{box-shadow:none;outline:2px solid currentColor;outline-offset:-4px}
+footer #feedback{
+ background:var(--key);color:var(--paper);padding:4px 10px;
+ font:16px/1.15 Line;letter-spacing:.01em;font-variant-numeric:tabular-nums
+}
+/* Fixed target gate and moving playhead stay distinct without relying on colour. */
+footer #timing{width:100%;height:6px;background:var(--key);box-shadow:none;transform:none}
+footer #zone{background:#9da9a6}
+footer #fill{background:var(--paper)}
+.onbeat footer #zone,.onbeat footer #fill{background:var(--live)}
+#zone::before,#fill::after{
+ content:'';position:absolute;top:50%;pointer-events:none;background:var(--paper);
+ border:1px solid var(--key);transform:translate(-50%,-50%)
+}
+#zone::before{left:0;width:3px;height:12px}
+#fill::after{left:100%;width:8px;height:8px;border-radius:50%}
+.onbeat #fill::after{height:9px;width:9px;background:var(--live);border-width:2px}
+/* Keep the wrapping and finishing controls at opposite thumb rests. */
+@media (any-pointer:coarse) {
+ footer {
+  width:min(720px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));
+  bottom:max(9px,env(safe-area-inset-bottom));
+ }
+ nav {
+  touch-action:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  gap:1px;
+ }
+ footer nav button {
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+  height:clamp(44px,11vh,58px);
+  font-size:clamp(13px,2.4vw,18px);
+  line-height:1;
+  white-space:nowrap;
+
+ }
+ nav b{display:none}
+ nav button:nth-child(1){order:1;flex:1.26}
+ nav button:nth-child(2){order:6}
+ nav button:nth-child(3){order:5}
+ nav button:nth-child(4){order:4}
+ nav button:nth-child(5){order:2}
+ nav button:nth-child(6){order:3}
+ nav button:first-child::after{content:"";width:.42em;height:.42em;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(.09em) rotate(-45deg)}
+ nav button[data-flick]::after{transform:translateY(-.13em) rotate(-45deg)}
+ nav button > *{pointer-events:none}
+
+}
+@media (any-pointer:coarse) and (orientation:portrait) {
+ footer{width:min(520px,95%);bottom:max(14px,env(safe-area-inset-bottom));gap:7px}
+ nav{flex-wrap:wrap;gap:1px}
+ nav button:nth-child(n){flex:1 0 30%;height:clamp(46px,6.7vh,60px);font-size:clamp(15px,4.4vw,21px)}
+ nav button:nth-child(5){order:1}
+ nav button:nth-child(3){order:2}
+ nav button:nth-child(4){order:3}
+ nav button:nth-child(1){order:4}
+ nav button:nth-child(6){order:5}
+ nav button:nth-child(2){order:6}
+}
+@media (any-pointer:coarse) and (max-height:400px) and (orientation:landscape) {
+ footer{bottom:max(5px,env(safe-area-inset-bottom));gap:3px}
+ nav{gap:1px}
+ footer nav button{font-size:clamp(11px,2.3vw,15px);height:44px}
+}
+@media (any-pointer:coarse) {
+ /* An old canvas width must not force a wider layout viewport after rotation. */
+ body>canvas{position:fixed;inset:0;width:100% !important;height:100% !important}
+ #status:not([hidden])~footer #feedback{max-width:34%;align-self:flex-start;font-size:13px;line-height:1.1;position:absolute;bottom:calc(100% + 6px);left:1%;padding:4px 7px}
+ #queue{max-width:26vw;font-size:14px}
+ #call{max-width:88vw}
+}
+@media (any-pointer:coarse) and (orientation:portrait) {
+ #status:not([hidden])~footer #feedback{max-width:28%;bottom:calc(100% + 9px)}
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:480px) {
+ #board:not([hidden])~footer #feedback{max-width:30%;line-height:1.05;font-size:12px;padding:3px 5px}
+}
+
+/* Only the action buttons should take hits inside the touch deck. */
+@media (any-pointer:coarse) {
+ #timing,#feedback,#queue,#reward,#call,#intro,#votes{pointer-events:none}
+ footer nav{position:relative;isolation:isolate}
+ footer nav button{position:relative;pointer-events:auto}
+ body.paused footer nav button{pointer-events:none}
+ nav button::before,nav button::after{pointer-events:none}
+ #status:not([hidden]):has(#drills:not([hidden]))~footer nav button:nth-child(5)::after{
+  content:"";width:.42em;height:.42em;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(.09em) rotate(-45deg)
+ }
+}

@@ -1,0 +1,30 @@
+/* Two greens on the drawn arc, legs below it, and the mark a touch leaves. */
+.flightArc .band{stroke-linecap:butt!important;display:none}
+body.rounds .flightArc .band{display:inline}
+.flightArc .band.big{stroke:#2fbf8f;stroke-width:7}
+.flightArc .band.hard{stroke:#d6ff5a;stroke-width:7}
+.flightArc .band.save{stroke:#ffd658;stroke-width:9}
+body.rounds .flightArc #finishArc,body.rounds #timing:is([data-state=save],[data-state=floor]) .flightArc #scoopArc{display:none}
+#timing[data-state=floor] .flightArc :is(#beatBall,.trail){opacity:0}
+#legs,#touchMarks,#battleLine{display:none}
+body.rounds #legs{display:block;position:absolute;left:3%;right:3%;top:calc(100% + 7px);height:4px;border-radius:2px;background:#ffffff38}
+#legs i{display:block;height:100%;border-radius:2px;background:#fffef2;transition:width .3s ease-out}
+#legs[data-low=true] i{background:#ff9d3c}
+body.rounds #touchMarks{display:block;position:absolute;inset:0}
+#touchMarks span{position:absolute;width:3px;height:15px;margin:-8px 0 0 -1.5px;border-radius:2px;background:#fff;box-shadow:0 1px 3px #06101f}
+#touchMarks span[data-miss=true]{background:#ff7a4d;height:21px;margin-top:-11px;width:4px}
+#touchMarks b{position:absolute;bottom:calc(100% + 1px);left:50%;transform:translateX(-50%);color:#ffb08f;font:italic 800 17px/1 "Avenir Next Condensed",Line,Arial,sans-serif;text-shadow:0 1px 3px #06101f,0 0 6px #06101f;white-space:nowrap}
+#touchMarks span[data-edge=end] b{left:auto;right:-4px;transform:none}
+#touchMarks span[data-edge=start] b{left:-4px;transform:none}
+body.rounds #battleLine{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 9px);margin:0;text-align:center;color:#fffef5;font:700 19px/1.1 "Avenir Next Condensed",Line,Arial,sans-serif;text-shadow:0 2px 3px #0b1724,0 0 8px #0b1724;pointer-events:none}
+body.rounds #feedback.quiet{visibility:hidden}
+body.rounds[data-stage=live] footer #timing{margin-bottom:13px}
+body.rounds #formats,body.rounds :is(#bank,#breaker){display:none!important}
+/* The last five seconds, on the clock, so the drawing space stays clear. */
+body #call[data-rank="3"] b{color:#ff8257}
+body #call[data-rank="2"] b{color:#fffef5}
+@media(orientation:landscape) and (max-height:510px){
+ body.rounds #battleLine{font-size:15px;bottom:calc(100% + 6px)}
+ body.rounds #legs{top:calc(100% + 4px);height:3px}
+ body.rounds[data-stage=live] footer #timing{margin-bottom:7px}
+}

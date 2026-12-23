@@ -1,0 +1,95 @@
+/* Words sit straight on the court. A soft floor shade is the only backing. */
+#story,#storyGoal,#storyAfter,#storySkip,#storyBook{--say:"Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif}
+#story{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fffef6;font-family:Arial,Helvetica,sans-serif}
+#storyTap{position:absolute;inset:0;width:100%;background:none!important;pointer-events:auto;scale:1;transform:none!important}
+#storyTap:focus-visible{outline:none}
+body[data-stage=story]:after{
+ content:'';position:fixed;inset:auto 0 0;height:44vh;pointer-events:none;z-index:1;
+ background:linear-gradient(transparent,#05080d6b 32%,#05080dbd 60%,#05080de6 84%)
+}
+body[data-stage=story] header{z-index:5}
+body[data-stage=story] header{justify-content:flex-end}
+body[data-stage=story] header{align-items:center}
+body[data-stage=story] header :is(#back,#sound){width:44px;height:44px;margin-block:0;padding-block:0;align-self:center;transform:none;display:grid;place-items:center;position:relative}
+body[data-stage=story] header :is(#back,#sound) svg{position:absolute;inset:0;margin:auto}
+body[data-stage=story] :is(#pause,#cam){display:none}
+:is(#story,#storyBook,#storyAfter,#storyGoal) *,#storySkip,#storyOpen{-webkit-tap-highlight-color:transparent}
+#storyWords{
+ position:absolute;left:max(6vw,env(safe-area-inset-left));right:max(6vw,env(safe-area-inset-right));
+ bottom:max(5.2vh,calc(env(safe-area-inset-bottom) + 14px));max-width:760px;margin:auto
+}
+#storySay{margin:0;text-shadow:0 1px 3px #000c,0 0 14px #05080d;font-size:clamp(20px,5.5vw,29px)}
+#storySay b{display:block;font:italic 800 .86em/1 var(--say);letter-spacing:0;color:#ffe352;margin-bottom:.45em}
+#storySay b:empty{display:none}
+#storySay[data-who=you] b{color:#73ffde}
+#storySay span{display:block;font:600 1.09em/1.17 var(--say);letter-spacing:-.003em;text-wrap:pretty;white-space:pre-line}
+#storyWords:has(#storyPick button) #storySay{margin-bottom:16px}
+#storyPick{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#storyPick button{
+ pointer-events:auto;background:none;min-height:50px;padding:6px 0;text-align:left;color:#fffef6;
+ font:italic 700 clamp(21px,5.9vw,31px)/1.1 var(--say);letter-spacing:-.005em;text-shadow:0 1px 3px #000c
+}
+#storyPick button:before{content:'';display:inline-block;width:.56em;height:.72em;margin-right:.55em;background:#73ffde;clip-path:polygon(0 0,100% 50%,0 100%,26% 50%)}
+#storyPick button:is(:hover,:active){color:#73ffde}
+#storyPick button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#storyTitle{position:absolute;left:max(6vw,env(safe-area-inset-left));right:6vw;bottom:max(9vh,calc(env(safe-area-inset-bottom) + 26px));text-shadow:0 2px 5px #000a}
+#storyTitle svg{display:block;max-width:74vw;max-height:15vh;height:auto;font-size:clamp(42px,6vw,96px);fill:none;stroke:currentColor;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-6deg);transform-origin:left bottom}
+#storyTitle strong{display:block;font:italic 800 clamp(44px,12.6vw,96px)/.9 var(--say);letter-spacing:-.02em;margin:.36em 0 .28em;text-wrap:balance}
+#storyTitle small{display:block;font:600 clamp(19px,5.1vw,28px)/1.15 var(--say)}
+header #storySkip{width:auto;min-width:56px;height:44px;margin-right:auto;padding:0 8px;color:#fff;font:italic 700 18px/1 var(--say);text-shadow:0 1px 3px #0009}
+/* One goal at a time, above the player and clear of the ball. */
+#storyGoal{
+ position:fixed;z-index:3;pointer-events:none;left:50%;transform:translateX(-50%);width:min(92vw,620px);text-align:center;
+ top:calc(max(10px,env(safe-area-inset-top)) + 50px);color:#fffef6;text-shadow:0 1px 3px #000d,0 0 7px #000a
+}
+#storyGoal strong{display:block;font:italic 800 clamp(21px,6vw,34px)/1.05 var(--say);letter-spacing:-.005em}
+#storyGoal small{display:block;margin-top:5px;font:600 clamp(15px,4.1vw,19px)/1.2 var(--say)}
+#storyMove{pointer-events:auto;background:none;color:#73ffde;font:700 15px/1 var(--say);min-height:44px;padding:0 12px;text-shadow:inherit}
+/* The goal says how, so the line at the bottom does not. */
+body[data-story]:not([data-stage=result]):has(#board[hidden]) footer #feedback{visibility:hidden}
+/* The goal replaces the coach. The move list only shows when a goal needs it. */
+body[data-story] #coachHint,body[data-story]:not([data-story-drill]) #status #drills{display:none!important}
+body[data-story] #status:has(#drills:not([hidden])) :is(#clock,#points){display:none}
+body[data-story] #status:has(#drills:not([hidden])){top:calc(max(10px,env(safe-area-inset-top)) + 108px)}
+body[data-story]:has(#board:not([hidden])) #storyGoal{top:calc(max(10px,env(safe-area-inset-top)) + 122px)}
+body[data-story]:has(#board:not([hidden])) #storyGoal strong{font:italic 700 clamp(15px,4.1vw,20px)/1.15 var(--say)}
+body[data-story]:has(#board:not([hidden])) #storyGoal small{margin-top:1px}
+@media(orientation:portrait){
+ body[data-story]:has(#board[hidden]) header{justify-content:flex-end}
+ /* Practice leaves the top left free, so the goal never covers a face. */
+ body[data-story]:has(#board[hidden]) #storyGoal{left:max(4.5vw,env(safe-area-inset-left));top:max(17px,calc(env(safe-area-inset-top) + 7px));transform:none;text-align:left;width:calc(95vw - 116px)}
+ /* Home and pause are enough while a goal is up. The rest wait on the pause page. */
+ body[data-story][data-stage=live]:not(.paused):has(#board[hidden]) header :is(#sound,#cam,#fullScreen){display:none}
+}
+body.paused #storyGoal{display:none}
+body[data-story] #again{display:none!important}
+#storyAfter{display:flex;flex-direction:column;width:100%}
+#storyAfter[hidden]{display:none}
+#storyRetry{min-height:48px;background:none;color:inherit;font:700 17px/1 var(--say);text-align:left}
+#storyBook{
+ position:fixed;inset:0;margin:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;
+ color:#fffef6;background:linear-gradient(100deg,#070b11fc,#070b11fa 70%,#070b11e8);font-family:Arial,Helvetica,sans-serif;
+ padding:max(20px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left))
+}
+#storyBook::backdrop{background:none}
+#storyBook :is(header,footer){position:static;display:flex;inset:auto;transform:none;width:100%;max-width:680px;pointer-events:auto;justify-content:space-between;align-items:center}
+#storyBook footer{align-items:flex-start;flex-direction:column;gap:4px}
+#storyBook h2{font:clamp(33px,9vw,60px)/1 Match;margin:0;letter-spacing:-.02em}
+#storyBook #storyClose{font-size:29px;width:48px;height:48px;background:none}
+#storyBook ol{list-style:none;margin:16px 0 14px;padding:0;max-width:680px}
+#storyBook li button{display:grid;grid-template-columns:1fr auto;width:100%;min-height:56px;padding:6px 0;text-align:left;align-items:center;background:none;column-gap:14px}
+#storyBook li :is(small,strong){grid-column:1}
+#storyBook li small{font-size:13px;color:#cfd4d3}
+#storyBook li strong{font-size:clamp(18px,4.9vw,23px);letter-spacing:-.02em}
+#storyBook li span{grid-area:1/2/3/3;font-size:14px;font-weight:600;text-align:right;max-width:32vw}
+#storyBook [data-now] :is(strong,span){color:#73ffde}
+#storyBook li button:disabled{opacity:.55}
+#storyAgain{background:none;min-height:44px;color:#cfd4d3;font:600 14px/1.2 var(--say);text-align:left}
+#storyBook footer small{font-size:13px;color:#cfd4d3}
+@media(orientation:landscape) and (max-height:510px){
+ #storySay{font-size:18px}
+ #storyWords{bottom:max(10px,env(safe-area-inset-bottom))}
+ #storyPick button{min-height:44px;font-size:17px}
+ body[data-story] #storyGoal,body[data-story]:has(#board:not([hidden])) #storyGoal{top:auto;bottom:calc(max(5px,env(safe-area-inset-bottom)) + 104px);left:max(2vw,env(safe-area-inset-left));transform:none;width:30vw;text-align:left}
+}
+@media(max-width:340px){#storySay{font-size:19px}}

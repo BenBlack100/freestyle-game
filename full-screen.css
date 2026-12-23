@@ -1,0 +1,62 @@
+/* The full screen mark sits with the other small ones. */
+#fullScreen .shrink,#fullScreen[aria-pressed=true] .grow{display:none}
+#fullScreen[aria-pressed=true] .shrink{display:inline}
+/* On the menu both wait behind one button. */
+#headMore svg{fill:currentColor;stroke:none}
+body:not([data-stage=home]) #headMore,header[data-more] #headMore,body[data-stage=home] header:has(#headMore):not([data-more]) :is(#sound,#fullScreen){display:none!important}
+/* Upright and mid round it waits on the pause screen, as home and sound do. */
+@media(orientation:portrait) and (max-width:650px){
+ body[data-stage=live]:not(.paused):has(#board:not([hidden])) header #fullScreen{display:none}
+}
+/* The speaker sat a little low beside its neighbours. */
+header #sound:not([data-start]){position:relative}
+header #sound:not([data-start]) svg{position:absolute;inset:0;margin:auto}
+#skills #homeScreenAgain{display:flex;align-items:center;width:100%;min-height:46px;background:none;font-weight:700;text-align:left}
+#skills #creditsLink{display:flex;align-items:center;min-height:46px;color:inherit;font-weight:700;text-decoration:none;opacity:.7}
+#skills #homeScreenAgain:hover{background:#242422}
+/* The invitation. The court stays in view and the night comes up from below. */
+#homeScreen{
+ position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:100%;margin:0;border:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
+ padding:120px max(6vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left));
+ background:linear-gradient(transparent,#070b14c9 90px,#070b14f5 190px);color:#fffdf2;font:20px/1.2 Line;letter-spacing:.01em
+}
+#homeScreen::backdrop{background:#070b1433}
+body:has(#homeScreen[open]) :is(#home,header){visibility:hidden}
+#homeScreen h2{outline:none;margin:0;font:clamp(44px,12.6vw,76px)/.95 Match;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+#homeScreen p{margin:.5em 0 0;max-width:34ch;color:#e8eaf0;text-wrap:balance}
+#homeScreen ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:15px}
+#homeScreen li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:start;font-size:23px;line-height:1.12}
+#homeScreen li svg{width:28px;height:28px;fill:none;stroke:#45f2d1;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;margin-top:-1px}
+#homeScreen li circle{fill:#45f2d1;stroke:none}
+#homeScreen small{display:block;margin-top:3px;font:17px/1.2 Line;color:#b9bec8}
+#homeScreen .ends{margin-top:20px}
+#homeScreen .ends p{margin:0;font-size:17px;color:#ffe352}
+#homeScreen button{display:block;background:none;min-height:52px;font:clamp(28px,8vw,40px)/1 Match;letter-spacing:-.025em;text-transform:uppercase;color:#fffdf2;text-shadow:0 2px 4px #0007}
+#homeScreen #homeScreenAdd{color:#45f2d1}
+#homeScreen button:hover{background:none}
+#homeScreen button:focus-visible{outline:2px solid #fffdf2;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){#homeScreen[open]{animation:courtDims .45s ease-out both}@keyframes courtDims{from{opacity:0;translate:0 14px}}}
+@media(orientation:portrait) and (max-height:600px){
+ #homeScreen{padding-top:70px;font-size:18px}
+ #homeScreen h2{font-size:40px}
+ #homeScreen ol{margin-top:14px;gap:10px}#homeScreen li{font-size:20px}#homeScreen small{font-size:16px}
+ #homeScreen .ends{margin-top:12px}#homeScreen button{min-height:46px;font-size:26px}
+}
+/* On its side: words on the left, what to tap on the right. */
+@media(orientation:landscape){
+ #homeScreen[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:5vw;max-width:none;align-content:end}
+ #homeScreen .words{grid-area:1/1}
+ #homeScreen ol{grid-area:1/2/3/3;margin:4px 0 0;align-content:start}
+ #homeScreen .ends{grid-area:2/1}
+ #homeScreen h2{font-size:clamp(38px,5.2vw,76px)}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #homeScreen{padding-top:80px;font-size:18px;background:linear-gradient(transparent,#070b14d9 60px,#070b14f5 120px)}
+ #homeScreen li{font-size:20px}#homeScreen small{font-size:16px}
+ #homeScreen ol{gap:12px}#homeScreen .ends{margin-top:12px}#homeScreen .ends p{font-size:16px}
+ #homeScreen button{min-height:44px;font-size:26px}
+}
+/* With nothing to read on the right, the player keeps that side. */
+@media(orientation:landscape){
+ #homeScreen:not(:has(ol)){top:0;height:100%;align-content:end;background:linear-gradient(90deg,#070b14f5 24%,#070b14b8 42%,transparent 64%)}
+}

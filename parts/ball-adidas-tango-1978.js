@@ -1,0 +1,1 @@
+var e={id:"ball-adidas-tango-1978",name:"Tango River Plate",level:10,rarity:"Epic",color:"#f2f1ec",trim:"#1b1a1e",build(a){let l=a.ball({rough:.85,finish:"leather"});return l[0].o.tile=.006,l}};export{e as default};

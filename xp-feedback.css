@@ -1,0 +1,28 @@
+#xpMeter{display:none;position:relative;width:126px;background:var(--shade);padding:9px 10px;align-items:baseline;justify-content:space-between;overflow:hidden;line-height:1;white-space:nowrap;gap:5px;font-variant-numeric:tabular-nums}
+body[data-stage=home] #xpMeter{display:flex}
+#xpMeter span{font:18px/1 Match;text-transform:uppercase}
+#xpMeter small{font:15px/1 Line}
+#xpMeter i{position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--lime);transform-origin:left;transform:scaleX(var(--xp))}
+#call b small{font:clamp(12px, .4em,18px)/1 Line;vertical-align:middle;margin-left:.36em;color:var(--lime)}
+#reward span{display:block;margin-top:3px;color:white}
+#reward{max-width:94vw;text-align:center;white-space:normal}
+@media(orientation:portrait){body[data-stage=home] header{justify-content:flex-end}}
+@media(max-width:395px),(max-height:450px){
+ #xpMeter{width:99px;padding:9px 6px}
+ #xpMeter span{font-size:15px}
+ #xpMeter small{font-size:13px}
+}
+@media(max-width:355px){
+ #xpMeter{width:auto;flex-direction:row;align-items:center}
+}
+@media(max-width:680px){
+ #call b small{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #xpMeter{width:86px;flex-direction:column;gap:1px;align-items:center;padding:4px}
+}
+body[data-stage=home] #xpMeter{flex-direction:row;padding:6px 0;width:auto;gap:clamp(4px,2.6vw,.7em);overflow:visible;text-shadow:0 1px 3px #0008}
+body[data-stage=home] #xpMeter span,body[data-stage=home] #xpMeter small{font:700 clamp(11px,1vw,15px)/1.2 Arial,sans-serif;letter-spacing:-.02em}
+body[data-stage=home] #xpMeter i{height:2px}
+/* The words Play music and the full screen mark leave room for the level and its line only. */
+@media(max-width:430px){body[data-stage=home] header[data-more]:has(#sound[data-start]):has(#fullScreen) #xpMeter{width:auto}body[data-stage=home] header[data-more]:has(#sound[data-start]):has(#fullScreen) #xpMeter small{display:none}}

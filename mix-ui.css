@@ -1,0 +1,18 @@
+#soundMix{border-block:1px solid var(--rule);margin:6px 0}
+#soundMix summary{
+ display:flex;align-items:center;justify-content:space-between;
+ font-weight:700;min-height:46px;cursor:pointer;list-style:none;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+#soundMix summary::-webkit-details-marker{display:none}
+#soundMix summary:after{content:'+';font:22px/1 Arial,sans-serif;margin-right:3px}
+#soundMix[open] summary:after{content:'−'}
+#soundMix div{display:grid;grid-template-columns:54px minmax(0,1fr) 46px;align-items:center;gap:9px}
+#soundMix div:last-child{padding-bottom:6px}
+#soundMix input{
+ margin:0;width:100%;min-width:0;height:44px;accent-color:var(--mint);
+ cursor:pointer;touch-action:pan-y;color-scheme:dark
+}
+#soundMix span{text-align:right;font-variant-numeric:tabular-nums;color:var(--paper)}
+@media(hover:hover){#soundMix summary:hover{background:#242422}}
+#soundMix summary:active{background:#333331}

@@ -1,0 +1,76 @@
+#skills #skillRows li span{min-width:0}
+#skillRows li b{flex:none;margin-left:12px}
+#coachHint{display:none}
+#status:has(#drills:not([hidden])) #coachHint{
+ display:block;max-width:min(245px,30vw);width:fit-content;
+ margin-top:5px;padding:5px 8px;background:var(--shade);
+ color:var(--lime);font:16px/1.1 Line;text-shadow:none;text-wrap:balance
+}
+@media(orientation:portrait){
+ #status:has(#drills:not([hidden])) #coachHint{
+  position:fixed;top:calc(max(3vh,env(safe-area-inset-top)) + 49px);left:3vw;
+  font-size:14px;max-width:33vw;min-height:54px;
+  display:flex;align-items:center;margin:0;padding:3px 5px;line-height:1.04
+ }
+ #status:has(#drills:not([hidden])):has(#coachHint:not([hidden])) #queue{
+  margin-top:70px;max-width:32vw
+ }
+
+}
+@media(orientation:landscape) and (max-height:510px){
+ #status:has(#drills:not([hidden])){left:2vw;top:10px}
+ #status:has(#drills:not([hidden])) #points{font-size:26px}
+ #status:has(#drills:not([hidden])) #clock{font-size:15px}
+ #status:has(#drills:not([hidden])) #drills{max-width:31vw}
+ #status:has(#drills:not([hidden])) #coachHint{font-size:14px}
+ #status:has(#drills:not([hidden])) #queue{font-size:14px;max-width:30vw}
+}
+
+body:has(#drills:not([hidden])):has(#coachHint:not([hidden])) #reward{display:none}
+#coachHint{position:relative}
+#coachHint span{position:absolute;inset:0;display:flex;align-items:center;padding:inherit;background:var(--ink);color:white;animation:coachNote 1.55s steps(1,end) forwards}
+@keyframes coachNote{to{visibility:hidden}}
+body:has(#drills:not([hidden])) header strong{display:none}
+@media(orientation:portrait){
+ body:has(#drills:not([hidden])) header{justify-content:flex-end}
+ #status #drills{max-width:32vw;flex-wrap:wrap;gap:2px}
+ #status #drill,#status #tryMove{width:100%;font-size:14px}
+ #status #drill{min-height:44px}
+ #status #tryMove{min-height:44px}
+ #status:has(#drills:not([hidden])) #points{font-size:23px}
+}
+#coachHint span{min-height:max-content;overflow-wrap:anywhere}
+#skills #drillGuide{margin:18px 0 0}
+#drillGuide strong{display:block;font-size:20px;letter-spacing:-.045em;margin-bottom:5px}
+#drillGuide small,#skills>small{display:block;font-size:14px;line-height:1.35;color:var(--muted)}
+#skills #skillRows .earned b{color:var(--mint)}
+#skills #skillRows li:not(.drillRow)+.drillRow{margin-top:12px}
+#skills{scroll-padding-top:84px}
+@media(max-height:430px){#skills{scroll-padding-top:58px}}
+#coachHint{overflow-wrap:anywhere}
+#skillRows .drillRow{padding:0}
+#skillRows .drillRow button{
+ display:flex;align-items:center;width:100%;min-height:54px;padding:10px 5px 10px 0;
+ background:none;text-align:left;scroll-margin-block:4px;color:inherit;letter-spacing:inherit
+}
+#skillRows .drillRow span{flex:1}
+#skillRows .drillRow button:after{
+ content:'';width:7px;height:7px;flex:none;margin-left:14px;
+ border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)
+}
+#skillRows .drillRow button:is(:focus-visible,:hover,:active){background:#242422;outline-offset:-2px}
+
+#skills :is(#skillHead,#controlLayout,#stance,#soundMix,#skillRows,#skillRows li){border:0}
+#skills #padLesson{font-weight:400;font-size:14px;line-height:1.4;color:var(--paper);margin:12px 0}
+#skills #skillRows{margin-top:6px}
+/* Practice notes are lettering on the scene, with no panels behind them. */
+#status:has(#drills:not([hidden])) #coachHint{background:none;color:#ffe352;padding-inline:0;font-size:17px;letter-spacing:.01em;text-shadow:0 2px 3px #0b1423,0 0 6px #0b1423}
+#coachHint span{background:none;color:#fffef5;text-shadow:0 2px 3px #0b1423,0 0 6px #0b1423}
+#coachHint:has(span){animation:coachHold 1.55s steps(1,end)}
+#coachHint:has(span) span{animation:coachNote 1.55s steps(1,end) forwards}
+@keyframes coachHold{from,99%{color:transparent;text-shadow:none}}
+#status #drill,#status #tryMove{background:none;font:18px/1 Line;letter-spacing:.01em;text-shadow:0 2px 3px #0b1423,0 0 6px #0b1423}
+#status #drill option{background:#141414;color:#fff}
+#status #tryMove{color:#8af5ca;font-family:Match;text-align:left;padding-left:8px}
+@media(hover:hover){#status #tryMove:enabled:hover{background:none;color:#fff}}
+@media(orientation:landscape) and (max-height:510px){#status:has(#drills:not([hidden])) #coachHint{font-size:15px}}

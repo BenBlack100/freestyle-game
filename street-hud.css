@@ -1,0 +1,110 @@
+/* The judges' votes, the call and a hand-drawn flight path. The score itself is score.css. */
+/* Three judges, three strokes of the winner's colour. */
+body #votes{
+ --aqua:#45f2d1;--hot:#ff795e;background:none;padding:0;gap:3%;width:min(94vw,560px);left:50%;
+ top:69%;text-shadow:none;font-size:clamp(15px,4.6vw,30px)
+}
+body #votes div{position:relative;isolation:isolate;border:0;opacity:.0;color:var(--aqua);transform:rotate(-3deg)}
+body #votes div:nth-child(2){transform:translateY(-.3em) rotate(2deg)}
+body #votes div+div{border:0}
+body #votes div.shown{opacity:1}
+body #votes div:has(.cpu){color:var(--hot)}
+body #votes .brush{top:-6%;height:3.05em}
+body #votes b,body #votes b.cpu{color:#111821;font:1.85em/1.5 Match;letter-spacing:-.03em;height:1.5em}
+body #votes small{display:block;margin-top:.55em;color:#fffef5;font:1.02em/1 Line;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 2px 3px #0b1017,0 0 6px #0b1017}
+body #call{
+ --type:"Avenir Next Condensed",Line,Arial,sans-serif;
+ color:#fffefa;text-transform:none;letter-spacing:0;text-align:center;text-shadow:0 2px 3px #0a1022a6,0 0 12px #0a102280
+}
+body #call :is(b,em){display:inline;font:italic 800 54px/.95 var(--type);letter-spacing:-.03em;color:#fff}
+body #call b{color:#ffd658;-webkit-text-stroke:0;transform:none}
+body #call em{margin-left:.16em}
+body #call span{display:block;font:600 19px/1.2 var(--type);letter-spacing:.02em}
+body #call i{font-style:normal}
+body #call b small{position:absolute;left:0;right:0;top:calc(100% + 1px);margin:0;font:600 15px/1.2 var(--type);letter-spacing:.02em;color:#fff}
+body[data-stage=live] footer{--live:#56ffda;--paper:#fffef5;--quiet:#daddeb}
+body[data-stage=live] footer:before{
+ content:'';position:absolute;inset:-65px -100vw -100px;
+ background:linear-gradient(transparent,#060c1d99 60%,#060a13ab);z-index:-1;pointer-events:none
+}
+body[data-stage=live] footer #feedback{background:none;color:var(--paper);font:1em/1 Line;text-shadow:0 2px 3px #0b1724}
+body[data-stage=live] footer #timing{
+ width:min(90%,440px);height:18px;margin:0 auto;box-shadow:none;background:none!important
+}
+body #timing :is(#fill,#zone){visibility:hidden}
+.flightArc{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 2px #041529bd)}
+.flightArc path:not(g path){fill:none;stroke-linecap:round}
+.flightArc .trace{stroke:#ffffff7d;stroke-width:2}
+.flightArc .sweet{stroke:#65ffcd;stroke-width:5}
+.flightArc .trail{stroke:#fffef2;stroke-width:2.5}
+.onbeat #beatBall circle{fill:#ffe352}
+body[data-stage=live] footer :is(nav,#signatures){background:none}
+body[data-stage=live] footer :is(nav button,#moreMoves,#signatures button,#breaker,#bank){
+ background:none!important;border:0!important;box-shadow:none;
+ text-shadow:0 2px 4px #051421,0 0 5px #05142180;color:var(--paper);
+}
+body[data-stage=live] footer :is(nav button,#signatures button,#moreMoves):disabled:not(.sel){opacity:.65}
+body[data-stage=live] footer :is(nav button,#signatures button,#moreMoves):is(.sel,:enabled:hover,:active,[data-flick]){color:#ffe352}
+body[data-stage=live] footer :is(nav button,#moreMoves,#signatures button):focus-visible{outline:2px solid #fff;outline-offset:-3px}
+body footer nav.compact button .movement{font:1rem/1 Match;text-transform:uppercase;letter-spacing:.012em}
+body footer nav.compact .movement svg{stroke-width:2.15;filter:drop-shadow(0 2px 2px #071520)}
+body footer nav.compact #moreMoves{font:1rem/1 Match;text-transform:uppercase}
+body footer nav.compact button.sel .movement svg{color:#ffe352;transform:rotate(-9deg) scale(1.12)}
+body[data-stamina=live] footer #breaker,body[data-stamina=live] footer #bank{font:1em/1 Match;gap:.22em}
+body[data-stamina=live] footer #breaker{color:#ffe352}
+body[data-stamina=live] footer #breaker:disabled{color:var(--paper)}
+body[data-stamina=live] footer #breaker:after{display:none}
+body #breaker .chargeFlame{width:1.5em;height:1.8em;flex:none;filter:drop-shadow(0 1px 2px #091227);color:#ff8c40}
+body #breaker .fire{clip-path:inset(calc(100% - var(--charge)) 0 0)}
+body #breaker:enabled .fire{color:#ffe352}
+body[data-stamina=live] footer #bank:disabled{opacity:.65}
+body[data-stamina=live] footer #bank:enabled{color:#73ffde}
+@media(prefers-reduced-motion:no-preference){
+ #breaker:enabled .chargeFlame{animation:flameKick .6s alternate infinite ease-in-out;transform-origin:bottom}
+ @keyframes flameKick{to{transform:scale(1.1,1.16) rotate(-7deg)}}
+}
+@media(max-width:760px){
+ body[data-stamina=live] footer #breaker,body[data-stamina=live] footer #bank{font-size:14px}
+ body footer nav.compact button .movement,body footer nav.compact #moreMoves{font-size:14px}
+}
+@media(orientation:portrait) and (max-width:650px){
+ /* Pause and camera sit either side of the score. Home and sound are on the pause screen. */
+ body[data-stage=live]:not(.paused):has(#board:not([hidden])) header :is(#back,#sound){display:none}
+ body[data-stage=live] footer #feedback{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ body[data-stage=live] footer{row-gap:2px}
+ body[data-stage=live] footer #timing{height:13px;width:72%}
+ body[data-stage=live] footer #feedback{font-size:13px}
+ body #call{top:34%}
+ body #call :is(b,em){font-size:32px}
+ body #call span{font-size:15px}
+}
+/* The player fills the shot, so points sit between the round and the hair. */
+@media(orientation:portrait) and (max-width:650px){
+ body.rounds[data-stage=live]:not([data-breaker=after]) #call{top:calc(max(10px,env(safe-area-inset-top)) + 110px)}
+ body.rounds[data-stage=live] #call :is(b,em){font-size:46px}
+}
+@media(orientation:portrait) and (max-height:630px){
+ body.rounds[data-stage=live] #call :is(b,em){font-size:36px}
+ body.rounds[data-stage=live] #call span{font-size:15px}
+}
+/* Where tricks are drawn their names stand at his feet, so whose turn it is goes under the score. */
+@media(orientation:portrait){
+ body.picks #floorCall[data-kind=turn]{top:calc(max(10px,env(safe-area-inset-top)) + 112px)!important;transform:none}
+ body.picks #floorCall[data-kind=turn] small{font-size:17px}
+ body.picks:has(#floorCall[data-kind=turn]:not([hidden])) #call{visibility:hidden}
+}
+/* The nearer battle camera: battle-frame.ts sets where the floor below his feet begins. */
+@media(orientation:portrait){
+ body[data-near] #floorCall:not([data-kind=count]){top:var(--near)}
+ body[data-near] #floorCall[data-kind=turn] strong{font-size:min(44px,11vw)!important}
+ body[data-near]>svg text{translate:0 var(--near-name)}
+}
+@media(orientation:landscape) and (max-height:510px){
+ body[data-near] #floorCall[data-kind=turn]{top:62%;left:7%;right:auto;flex-direction:column;align-items:flex-start}
+ body[data-near]>svg text{translate:-27vw -10px}
+ body[data-near] #call{left:23%!important}
+ body[data-near] #call[data-side="1"]{left:79%!important}
+ body #matchTitle[data-cut="3"]{left:4vw!important;right:auto!important;width:37vw!important;font-size:34px!important;transform:none!important}
+}

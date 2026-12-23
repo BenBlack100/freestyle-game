@@ -1,0 +1,1 @@
+var a={id:"ball-black-white",name:"Black and white classic",level:1,rarity:"Core",color:"#ecebe5",trim:"#17181a",build(e){let l=e.ball({rough:1,finish:"leather"});return l[0].o.tile=.017,l}};export{a as default};

@@ -1,0 +1,73 @@
+/* Names on the ground. No boxes, no bars. */
+.pickPart,#pickInk{position:fixed;left:0;top:0;pointer-events:none;z-index:24}
+#pickInk{width:100%;height:100%;z-index:29}
+body.paused #pickInk{visibility:hidden}
+.pickPart[hidden]{display:none}
+.pickPart b{position:relative;display:inline-block;font:italic 800 20px/1.05 "Avenir Next Condensed",Line,Arial,sans-serif;letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.pickPart b span{display:inline-block;padding:2px 3px 3px 1px;filter:drop-shadow(0 1px 2px #0a1022cc) drop-shadow(0 0 7px #0a102266)}
+.pickPart .gold span{color:#ffd65a}
+#pickLine{width:max-content;display:flex;align-items:center;gap:5px;transform-origin:50% 0}
+#pickLine>div{display:flex;align-items:center;gap:5px}
+#pickLine.two{flex-direction:column;gap:0}
+#pickLine .slot{display:flex;align-items:center;gap:5px}
+/* On his own side of the court: one name under another. */
+#pickLine.list,#pickLine.list>div{flex-direction:column;align-items:flex-end;gap:1px}
+#pickLine.left,#pickLine.left>div{align-items:flex-start;transform-origin:0 0}
+#pickLine.list i{display:none}
+#pickLine.list .join{margin:5px 0 0;width:20px}
+#pickLine.list .fresh{transform-origin:100% 50%}
+#pickLine.left .fresh{transform-origin:0 50%}
+#pickLine .now{font-size:26px}
+#pickLine .next{opacity:.94}
+/* The newest name arrives big, then lies down in the line. */
+#pickLine .fresh{animation:pickIn .5s cubic-bezier(.3,.9,.3,1)}
+#pickLine .own{opacity:.62}
+#pickLine i{width:16px}
+#pickLine .join{width:24px;height:12px;margin:8px -2px 0;overflow:visible;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 1px 2px #0a1022aa)}
+.pickPart .shaky span{color:transparent;-webkit-text-stroke:1px #fff;background:linear-gradient(#fff 60%,#fff0 64%);-webkit-background-clip:text;background-clip:text}
+.pickPart .wild span{color:transparent;-webkit-text-stroke:1.1px #fff}
+.pickPart .gold.shaky span{background-image:linear-gradient(#ffd65a 60%,#ffd65a00 64%);-webkit-text-stroke-color:#ffd65a;color:transparent}
+.pickPart .gold.wild span{-webkit-text-stroke-color:#ffd65a;color:transparent}
+.pickPart .cannot{opacity:.35!important}
+#pickShade{width:0;height:0}
+#pickShade::before{content:'';position:absolute;left:-210px;top:-52px;width:420px;height:104px;background:radial-gradient(closest-side,#0a10225c,#0a102200)}
+#pickWord b{translate:-50% 0;font-size:17px;opacity:.9}
+#pickWord .now{font-size:17px;opacity:.72}
+#pickTip b{translate:-50% 0;font-size:22px}
+#pickRound>div{position:absolute;left:0;top:0;width:0;animation:pickSee .22s calc(var(--k)*28ms) backwards}
+/* A long name takes two lines, so it stays on its own side of him. */
+#pickRound b{position:absolute;translate:-50% 0;top:29px;font-size:18px;width:max-content;max-width:104px;white-space:normal;text-align:center;line-height:1}
+#pickRound .pickGlyph{position:absolute;left:-37px;top:-39px;width:74px;height:74px}
+#pickRound .touch{opacity:.75}
+#pickRound .risky{opacity:.5}
+.pickGlyph{fill:none;stroke:#fff;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #0a1022bb)}
+.pickGlyph .dot{fill:#fff;stroke:none}
+.pickGlyph .under{opacity:.38}
+.pickGlyph.moves .run{stroke-dasharray:1;animation:pickDraw 1.5s ease-in-out infinite}
+#pickSaid{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+@keyframes pickIn{0%{opacity:0;scale:1.1}14%{opacity:1;scale:1.16}45%{scale:1.14}100%{scale:1}}
+#pickLine .fresh:last-child{transform-origin:100% 50%}
+#pickLine .fresh:only-child{transform-origin:50% 50%}
+@keyframes pickSee{from{opacity:0}}
+@keyframes pickDraw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes pickTremble{0%,100%{transform:translate(0,0)}25%{transform:translate(.8px,-.7px)}50%{transform:translate(-.7px,.5px)}75%{transform:translate(.5px,.8px)}}
+.pickPart .shaky span{animation:pickTremble .16s infinite}
+.pickPart .wild span{animation:pickTremble .1s infinite;--big:1}
+/* Everything the timing needed is gone from a battle of picks. */
+body.picks :is(footer nav,#timing,#feedback,#queue,#padLesson){display:none!important}
+/* What was won is said once under the clock, clear of the points beside him. */
+body.picks #reward{top:calc(max(10px,env(safe-area-inset-top)) + 116px);bottom:auto;padding:0;background:none;font:italic 800 21px/1.1 "Avenir Next Condensed",Line,Arial,sans-serif;color:#ffd65a;text-shadow:0 1px 3px #0a1022,0 0 10px #0a1022aa}
+body.picks[data-stage=live] #call:is(*,#call) :is(b,em){font-size:38px}
+#loopStroke{display:grid;justify-items:center}
+#loopStroke[hidden]{display:none}
+#loopStroke .pickGlyph{width:58px;height:58px}
+#loopStroke small{font:600 14px/1 "Avenir Next Condensed",Line,Arial,sans-serif;color:#fff;margin-top:1px}
+@media(prefers-reduced-motion:reduce){.pickPart *,.pickGlyph.moves .run{animation:none!important}.pickGlyph.moves .run{stroke-dashoffset:0}}
+@media(orientation:landscape) and (max-height:510px){#pickLine .now{font-size:27px}#pickLine .next{font-size:22px}body.picks #reward{top:88px;font-size:17px}body.picks[data-stage=live] #call:is(*,#call) :is(b,em){font-size:32px}}
+@media(max-width:350px){#pickLine .now{font-size:23px}#pickLine .next{font-size:18px}}
+/* A breaker's points take the ground under his feet, so the names wait until they have gone. */
+body[data-breaker=after] :is(#pickLine,#pickShade){opacity:0}
+:is(#pickLine,#pickShade){transition:opacity .16s}
+/* A trick that is still shut, by name, and what he does instead. Clear of his feet and of the score. */
+#pickNote{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);translate:-50% 0;z-index:30;pointer-events:none;width:max-content;max-width:calc(100vw - 40px);text-align:center;color:#fff;font:600 17px/1.15 Line,Arial,sans-serif;text-shadow:0 1px 2px #0a1022,0 0 9px #0a1022}
+#pickNote[hidden]{display:none}

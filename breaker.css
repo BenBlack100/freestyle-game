@@ -1,0 +1,66 @@
+/* Look of the combo breaker. State arrives as body[data-breaker]:
+   charging, full, ready, armed, flight, after. Nothing here affects play. */
+body #breaker{display:none!important}
+#breakerSaid{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Court edge warms, one word says so. */
+#breakerWarm,#breakerVeil{position:fixed;inset:0;pointer-events:none;opacity:0}
+#breakerWarm{top:52%;background:radial-gradient(ellipse 120% 78% at 50% 108%,#ff6b26e6,#ff7a3380 46%,transparent);transition:opacity .35s}
+#breakerWord{position:fixed;left:0;right:0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 142px);text-align:center;pointer-events:none;
+ color:#fffdf2;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+#breakerWord b{display:block;width:fit-content;margin:auto;font:min(13.5vw,76px)/.9 Match;letter-spacing:-.02em;text-shadow:0 .045em #dd4a1a,0 3px 16px #0b122066}
+#breakerWord small{display:block;width:fit-content;margin:.35em auto 0;font:17px/1 Line;letter-spacing:.02em;text-shadow:0 1px 3px #0b1220b0}
+body[data-breaker=ready] #breakerWarm{opacity:.85}
+body[data-breaker=ready] #breakerWord{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+body[data-breaker=armed] #breakerWarm{opacity:.45}
+body[data-breaker=ready] footer #feedback{visibility:hidden}
+body.paused :is(#breakerWord,#breakerWarm){visibility:hidden}
+body[data-breaker]{-webkit-touch-callout:none;-webkit-user-select:none}
+#breakerVeil{background:radial-gradient(ellipse 78% 62% at 50% 45%,transparent 48%,#070b1666 82%,#070b16b8)}
+/* The trick gets the frame. The clock stays, visibly slow. */
+#board section:not(.middle),#score b,#mult,#round,footer nav,footer #timing,footer #feedback,footer #bank,header button{transition:opacity .22s}
+body[data-breaker=flight] #board :is(section:not(.middle),#score b,#round,#mult){opacity:0}
+body[data-breaker=flight] header button{opacity:.35}
+body[data-breaker=flight] footer :is(nav,#signatures){opacity:.5}
+body[data-breaker=flight] footer :is(#timing,#feedback,#bank){opacity:0}
+body[data-breaker=flight] footer:before{opacity:.45}
+@media(max-height:620px) and (orientation:portrait){#breakerWord{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 118px)}#breakerWord small{font-size:15px}}
+@media(orientation:landscape) and (max-height:510px){#breakerWord{bottom:98px}#breakerWord b{font-size:34px}#breakerWord small{font-size:13px;margin-top:.15em}}
+@media(prefers-reduced-motion:reduce){#breakerWord,#breakerWarm{transition-duration:0s!important}}
+/* Nothing said before the breaker is still up when it lands. */
+body[data-breaker=flight] #call{visibility:hidden}
+body[data-breaker=after] #board #round{opacity:0}
+/* The hit: points and the trick, once, on the empty court under his feet. Larger than any
+   other call, and never over the face, the ball or the boots. */
+body #call[data-hit]{top:80.5%!important;left:50%!important;width:94vw;white-space:normal}
+body #call[data-hit] b{display:block;font-size:min(25vw,11.2dvh,104px)!important;line-height:.86;letter-spacing:-.045em;text-shadow:0 3px 5px #0a1022b3,0 0 24px #0a102299}
+body #call[data-hit] span{font-size:min(7.4vw,3.4dvh,32px)!important;font-weight:700;white-space:nowrap;line-height:1.05;margin-top:.12em}
+body #call[data-hit] i{font-size:min(1em,calc(165vw/var(--n,1)))}
+body #call[data-hit] b small{display:none}
+@media(prefers-reduced-motion:no-preference){
+ body #call[data-hit] b{animation:breakerHit .26s cubic-bezier(.2,.9,.3,1) both}
+ body #call[data-hit] span{animation:breakerName .24s .05s ease-out both}
+ @keyframes breakerHit{from{scale:1.5}to{scale:1}}
+ @keyframes breakerName{from{opacity:0;translate:0 -.4em}to{opacity:1;translate:0}}
+}
+/* Sideways there is no court under his feet, so it takes the empty side of the picture. */
+@media(orientation:landscape){
+ body #call[data-hit]{top:38%!important;left:24%!important;width:44vw}
+ body #call[data-hit] b{font-size:min(12vw,24dvh,120px)!important}
+ body #call[data-hit] span{font-size:min(3.4vw,7.4dvh,34px)!important}
+ body #call[data-hit] i{font-size:min(1em,calc(77vw/var(--n,1)))}
+}
+/* Stamina keeps BANK above the timing line, so the word sits higher.
+   A short phone has no room for that, and BANK is clear to its left. */
+@media(min-height:621px){body[data-stamina=live] #breakerWord{translate:0 -36px}}
+#breakerGlyph{position:fixed;left:50%;bottom:0;font:17px/1 Line;opacity:.01;pointer-events:none}
+/* Following the pattern. Everything but him, the ball and the line steps back. */
+#breakInk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:28}
+.breakBead{position:fixed;left:-20px;top:-20px;width:40px;height:40px;pointer-events:none;z-index:28;opacity:0;will-change:transform,opacity}
+.breakBead::before{content:'';position:absolute;inset:0;border-radius:50%;scale:var(--s);background:radial-gradient(circle,#fff 0 40%,#ffdda055 52%,#ffdda000 70%)}
+.pickPart{transition:opacity .16s}
+body.patterning .pickPart,body.patterning #board :is(section:not(.middle),#score b,#round,#mult){opacity:0!important}
+body.patterning #call:not([data-hit]){visibility:hidden}
+/* What he pulled off, and how to keep it. */
+/* The ball is never behind the clock. */
+body #board #turnClock{transition:opacity .15s}
+body.ballHigh #board #turnClock{opacity:.1!important}

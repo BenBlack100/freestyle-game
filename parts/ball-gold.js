@@ -1,0 +1,1 @@
+var r={id:"ball-gold",name:"Finale gold",level:50,rarity:"Icon",color:"#e2b04a",trim:"#fff0c0",build(o){let e=o.ball({rough:1,finish:"plain"});for(let l of e)l.o.metal=.8,l.g=o.move(l.g,{turn:[18,24,-14]});return e}};export{r as default};

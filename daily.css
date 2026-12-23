@@ -1,0 +1,27 @@
+/* Today's line on the court, on the menu, and the words to send. */
+/* Playing: the other day's line on the left, watching again on the right, head between. */
+body:not([data-loop-offer]) #loopActs:has(#loopThird:not([hidden])){left:max(12px,env(safe-area-inset-left));display:flex;flex-direction:row-reverse;justify-content:space-between}
+/* Finished: send it, and the two quieter ways on beneath it. */
+body[data-loop-offer] #loopActs:has(#loopThird:not([hidden])){grid-template-columns:auto auto;justify-content:center;gap:0 22px}
+body[data-loop-offer] #loopActs:has(#loopThird:not([hidden])) #loopAct{grid-column:1/-1}
+#loopThird,body[data-loop-offer] #loopActs #loopAlso{color:#dfe6f5;opacity:1;font-weight:700}
+body[data-loop-offer] #loopPips.steps{justify-content:center}
+body[data-loop-offer] #loopPips.steps i:last-child{margin-right:0}
+#homeDay{margin:0;font:600 17px/1.2 "Avenir Next Condensed",Line,Arial,sans-serif;color:#dfe6f5;text-shadow:0 1px 3px #0a1022e6,0 0 12px #0a102299}
+#shareSheet{
+ width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));border:0;color:#fff;
+ background:linear-gradient(160deg,#0a1022f5,#0d1830eb);font:600 20px/1.3 "Avenir Next Condensed",Line,Arial,sans-serif
+}
+#shareSheet[open]{display:grid;align-items:center}
+#shareSheet div{width:100%;max-width:480px;margin:auto}
+#shareSheet::backdrop{background:#0a102299}
+#shareSheet p{margin:0 0 14px;font:italic 800 clamp(28px,8.6vw,34px)/1 "Avenir Next Condensed",Line,Arial,sans-serif;letter-spacing:-.02em}
+#shareSheet textarea{display:block;width:100%;resize:none;border:0;padding:0;background:none;color:#dfe6f5;font:inherit;outline:0;-webkit-user-select:text;user-select:text}
+#shareSheet button{margin-top:8px;min-height:44px;padding:0;background:none;color:#ffd658;font:italic 800 24px/44px "Avenir Next Condensed",Line,Arial,sans-serif}
+@media(max-width:430px){#loopMode[data-long]{font-size:22px;padding-right:0}#loopMode[data-long]:after{margin-left:7px}}
+@media(max-width:350px){#loopMode{font-size:20px;padding-right:0}#loopMode:after{margin-left:7px}#loopMode[data-long]{font-size:17px}#loopMode[data-long]:after{display:none}}
+#shareSheet textarea::selection{background:#ffd658;color:#0a1022}
+/* Yesterday is a longer word than Today, and takes the full screen mark's place. */
+@media(max-width:430px){body:has(#loopMode[data-long]) header #fullScreen{display:none}}
+/* On the smallest phones it waits on the pause screen in practice, as it does in a battle. */
+@media(max-width:350px){body[data-stage=live][data-loop]:not(.paused) header #fullScreen{display:none}}

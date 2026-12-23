@@ -1,0 +1,62 @@
+/* The court is the backdrop. Pause and a score run share one
+   fade of night over it, with the paint and lettering used in the match. */
+#overlay,body[data-stage=result] footer:has(#again:not([hidden])){
+ --paper:#fffdf2;--aqua:#45f2d1;--hot:#ff795e;--gold:#ffe352;--ink:#111821;
+ position:fixed;inset:0 auto 0 0;transform:none;box-shadow:none;max-height:none;
+ background:linear-gradient(90deg,#070b14f5 42%,#070b14c4 70%,transparent);
+ color:var(--paper);font:17px/1.25 Line;letter-spacing:.015em;
+ text-shadow:none;text-align:left;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+ width:clamp(440px,48vw,800px);height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;
+ padding:max(26px,5vh,env(safe-area-inset-top)) max(70px,9vw) max(24px,5vh,env(safe-area-inset-bottom)) max(26px,3vw,env(safe-area-inset-left));
+ z-index:3;gap:0
+}
+body:is(.paused,[data-stage=result]) header strong{display:none}
+body:is(.paused,[data-stage=result]) header{justify-content:flex-end}
+#overlay label,body[data-stage=result] footer:has(#again:not([hidden])):before{
+ font:clamp(15px,1.1vw,20px)/1.15 Line;letter-spacing:.03em;text-transform:uppercase;color:var(--paper);margin-top:auto
+}
+#overlay h2{margin:.08em 0 .22em;font:clamp(56px,6.4vw,110px)/.95 Match;letter-spacing:-.03em;color:var(--paper);text-transform:uppercase}
+#overlay p{color:#e8eaf0;max-width:34ch;font:clamp(18px,1.4vw,24px)/1.28 Line;letter-spacing:.01em;margin:0}
+#overlay #resume,body[data-stage=result] footer #again{
+ width:fit-content;min-width:min(100%,250px);display:flex;justify-content:flex-start;align-items:center;gap:.5em;text-align:left;
+ position:relative;isolation:isolate;background:none;color:var(--aqua);border:0;border-radius:0;padding:0;
+ margin:clamp(8px,1.4vh,24px) 0 0;min-height:56px;height:auto;transform:none;
+ font:clamp(36px,3.1vw,58px)/1 Match;letter-spacing:-.025em;text-transform:uppercase;text-shadow:0 2px 4px #0007
+}
+#overlay .action span:last-child,footer #again span:last-child{
+ font-size:0;flex:none;width:1.6rem;height:1.25rem;background:currentColor;
+ clip-path:polygon(0 44%,77% 44%,48% 11%,57% 2%,100% 50%,57% 98%,48% 89%,77% 56%,0 56%)
+}
+#overlay #resume,body[data-stage=result] footer #again{margin-bottom:auto}
+body :is(#overlay,footer) :is(#resume,#again):focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+body :is(#overlay,footer) :is(#resume,#again):hover{background:none;color:#fff}
+#overlay #padSwap{font:19px/1 Line;letter-spacing:.015em;color:var(--paper);width:fit-content;margin-top:6px}
+body[data-stage=result] footer:has(#again:not([hidden])):before{content:"Score run";order:-2}
+body[data-stage=result] footer:has(#again:not([hidden])) #feedback{
+ color:inherit;background:none;padding:0;order:-1;margin:.2em 0 0;max-width:none;position:static;
+ font:clamp(38px,4vw,72px)/1.02 Match;letter-spacing:-.025em;text-transform:uppercase;text-wrap:balance;font-variant-numeric:tabular-nums
+}
+/* The brush and the name it uncovers (winner-shot.css). */
+@keyframes strokeOn{from{clip-path:inset(-20% 108% -20% -8%)}to{clip-path:inset(-20% -8% -20% -8%)}}
+@keyframes verdictHit{from{opacity:0;scale:1.24}to{opacity:1;scale:1}}
+@media(orientation:portrait){
+ #overlay,body[data-stage=result] footer:has(#again:not([hidden])){
+  width:100%;inset:auto 0 0;height:auto;max-height:calc(100% - max(68px,env(safe-area-inset-top) + 48px));
+  background:linear-gradient(transparent,#070b14b8 72px,#070b14f0 210px);
+  padding:46px max(6vw,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left))
+ }
+ #overlay h2{font-size:clamp(56px,17vw,104px)}
+}
+@media(orientation:portrait) and (max-height:600px){
+ #overlay{padding-top:34px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #overlay,body[data-stage=result] footer:has(#again:not([hidden])){
+  background:linear-gradient(90deg,#070b14f5 62%,#070b14b0 82%,transparent);
+  width:min(76vw,640px);padding:8px 14vw 8px max(18px,env(safe-area-inset-left))
+ }
+ #overlay label{font-size:14px}
+ #overlay h2{font-size:44px}
+ #overlay p{font-size:16px}
+ #overlay #resume{margin-top:2px;font-size:27px;min-height:44px}
+}

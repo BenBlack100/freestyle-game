@@ -1,0 +1,1 @@
+var l={id:"socks-halfway",name:"Halfway Crew",level:2,rarity:"Core",color:"#efebdf",trim:"#26406b",build(r){let f="#26406b",o="#b4532f",a="#efebdf";return r.socks({height:.235,cuff:.026,finish:"rib",slouch:.0012,out:.0014,color:e=>e>.196&&e<.206?f:e>.184&&e<.19?o:a})}};export{l as default};

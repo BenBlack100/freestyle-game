@@ -1,0 +1,94 @@
+/* The trick builder. Words over the court. Gold can be tapped. */
+#trickStudio,#trickMine{--type:"Avenir Next Condensed",Line,Arial,sans-serif;--gold:#ffd658;font-family:var(--type);color:#fff;letter-spacing:0;text-transform:none}
+body.making>:not(canvas,#trickStudio,#trickMine,#creator),body.making>:not(canvas,#trickStudio,#trickMine,#creator) *{visibility:hidden!important;pointer-events:none!important}
+#trickStudio{position:fixed;inset:0;z-index:40;overflow:clip;text-shadow:0 1px 3px #0a1022e6,0 0 14px #0a1022a6;-webkit-user-select:none;user-select:none}
+#trickStudio[hidden],#trickStudio [hidden]{display:none!important}
+#trickStudio:focus{outline:none}
+#trickStudio button{background:none;border:0;border-radius:0;box-shadow:none;margin:0;color:#fff;min-height:44px;min-width:44px;font-family:var(--type);text-transform:none;letter-spacing:0;text-shadow:inherit;cursor:pointer;touch-action:manipulation}
+#trickStudio :is(button,.flight):focus-visible,#trickMine button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#trickStudio .stage{position:absolute;inset:0;touch-action:none}
+#trickStudio header{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr auto;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left));background:linear-gradient(#0a1022b8,#0a10225c 58%,transparent);pointer-events:none}
+#trickStudio header>:is(input,button){pointer-events:auto}
+#trickStudio header input{min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;color:#fff;font:italic 800 36px/44px var(--type);letter-spacing:-.025em;text-shadow:inherit;-webkit-user-select:text;user-select:text}
+#trickStudio header input:focus{outline:none;color:var(--gold)}
+#trickStudio header .shut{font:300 38px/44px var(--type);text-align:right;padding:0 4px}
+#trickStudio header p{grid-column:1/-1;margin:0;font:600 18px/1.2 var(--type)}
+#trickStudio .deck{position:absolute;inset:auto 0 0;padding:30px max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(transparent,#0a1022a8 26%,#0a1022e0)}
+#trickStudio .flight{height:58px;margin:0 -7px;touch-action:none;cursor:ew-resize}
+#trickStudio svg{display:block;width:100%;height:100%;overflow:visible}
+#trickStudio .flight path{fill:none;stroke:#ffffff8c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#trickStudio .flight .part{stroke:var(--gold);stroke-width:4}
+#trickStudio .flight circle{fill:#fff}
+#trickStudio .row{display:flex;align-items:baseline;margin-top:2px}
+#trickStudio .line{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;overflow:auto hidden;scrollbar-width:none;white-space:nowrap}
+#trickStudio .line::-webkit-scrollbar{display:none}
+#trickStudio .cutleft{mask-image:linear-gradient(90deg,transparent,#000 34px)}
+#trickStudio .cutright{mask-image:linear-gradient(270deg,transparent,#000 34px)}
+#trickStudio .cutleft.cutright{mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+#trickStudio .row button{flex:none;min-width:0;min-height:42px;padding:0;font:italic 800 27px/42px var(--type);letter-spacing:-.02em;text-align:left}
+#trickStudio .long button{font-size:23px}#trickStudio .long .join{padding:0 6px;font-size:17px;min-width:36px}
+#trickStudio .line .now{color:var(--gold)}
+#trickStudio .line .join{padding:0 10px;min-width:44px;font:600 18px/42px var(--type);color:#d5ddec;text-align:center}
+#trickStudio .row .more{min-width:44px;padding:0 0 0 10px;text-align:center;font:400 34px/42px var(--type)}
+#trickStudio .say{height:92px;overflow:hidden;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:baseline;gap:0 7px;font:600 22px/44px var(--type);padding-top:2px}
+#trickStudio .say button{min-width:0;padding:0;text-align:left;font:600 22px/44px var(--type);color:var(--gold)}
+#trickStudio .say:not(.pick,.why,.done)>*{margin-block:-5px}
+#trickStudio .say.pick{flex-flow:column wrap;overflow:auto hidden;gap:0 24px;scrollbar-width:none;margin-right:calc(-1*max(18px,env(safe-area-inset-right)))}
+#trickStudio .say:is(.pick,.why)::-webkit-scrollbar{display:none}
+#trickStudio .say.pick button{color:#fff;white-space:nowrap;text-align:left}
+#trickStudio.under{visibility:hidden}
+#trickStudio .say.kindly{display:block;overflow:hidden}
+#trickStudio :is(.kinds,.names){display:flex;gap:0 20px;overflow:auto hidden;scrollbar-width:none;white-space:nowrap}
+#trickStudio :is(.kinds,.names)::-webkit-scrollbar{display:none}
+#trickStudio :is(.kinds,.names) button{flex:none}
+#trickStudio :is(.kinds,.names)>:last-child{margin-right:44px}
+#trickStudio .say .kinds button{color:#c4cee2;font-size:18px}
+#trickStudio .say .kinds .now{color:#fff;font-style:italic;font-weight:800}
+#trickStudio .say.pick .now{color:var(--gold)}
+#trickStudio .say.pick .off{opacity:.46}
+#trickStudio .say.why{display:block;white-space:nowrap;overflow:auto hidden;scrollbar-width:none}
+#trickStudio .say.why span{display:flex;align-items:center;position:sticky;left:0;width:calc(100% - 34px);height:46px;white-space:normal;font-size:20px;line-height:1.1;text-wrap:balance}
+#trickStudio .say.why button{margin-right:20px}
+#trickStudio .say .quiet{color:#d5ddec!important}
+#trickStudio .say.done{flex-wrap:nowrap;align-items:center;gap:16px;font-size:20px;line-height:1.12}
+#trickStudio .say.done svg{flex:none;width:auto;height:44px;overflow:visible}
+#trickStudio .say.done :is(path,.ring){fill:none;stroke:var(--gold);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#trickStudio .say.done .ring{stroke-width:1.8}
+#trickStudio .say.done .tip{fill:var(--gold)}
+#trickStudio .acts{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:baseline;gap:4px}
+#trickStudio .acts button{padding:0;min-width:40px;font:600 18px/48px var(--type);white-space:nowrap}
+#trickStudio .acts [aria-pressed=true]{color:var(--gold)}
+#trickStudio .acts .go{color:var(--gold);font:italic 800 28px/48px var(--type)}
+#trickStudio .acts .off{opacity:.46}
+#trickMine{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;overflow:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:linear-gradient(160deg,#0a1022f5,#0d1830eb)}
+#trickMine>*{max-width:640px;margin-inline:auto}
+#trickMine .top{display:flex;align-items:center;justify-content:space-between}
+#trickMine h2{margin:0;font:italic 800 42px/1 var(--type);letter-spacing:-.03em;color:#fff;text-transform:none}
+#trickMine h2:focus{outline:none}
+#trickMine h3{margin:18px 0 2px;font:italic 800 24px/1 var(--type);color:var(--gold);text-transform:none}
+#trickMine button{background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:#fff;min-height:44px;min-width:44px;font-family:var(--type);text-transform:none;letter-spacing:0;cursor:pointer}
+#trickMine .shut{font:300 38px/44px var(--type);text-align:right}
+#trickMine label{display:flex;align-items:baseline;gap:12px;margin-top:10px;font:600 19px/44px var(--type)}
+#trickMine input{flex:1;min-width:0;height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--gold);font:italic 800 25px/44px var(--type);text-transform:uppercase}
+#trickMine input::placeholder{color:#8f9bb5}
+#trickMine input:focus{outline:none}
+#trickMine p{margin-block:0;min-height:22px;font:600 18px/1.2 var(--type);color:#fff}
+#trickMine ul{list-style:none;margin:0;padding:0}
+#trickMine li{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#trickMine li button:first-child{flex:1;padding:7px 0;text-align:left}
+#trickMine li strong{display:block;font:italic 700 25px/1.05 var(--type)}
+#trickMine li small{display:block;margin-top:2px;font:600 17px/1.15 var(--type);color:#c4cee2}
+#trickMine .bin{font:600 17px/44px var(--type);color:#c4cee2;text-align:right}
+#trickMine .bin[data-sure]{color:#ff9d86}
+@media(max-width:350px),(max-height:620px){
+ #trickStudio header input{font-size:29px;height:38px;line-height:38px}#trickStudio header p{font-size:16px}
+ #trickStudio .flight{height:34px}#trickStudio .say{height:92px}#trickStudio .deck{padding-top:16px}#trickStudio .row button{font-size:23px;line-height:38px;min-height:38px}
+ #trickStudio .say,#trickStudio .say button{font-size:18px}#trickStudio .say.why span{font-size:17px}
+ #trickStudio .acts button{font-size:16px;line-height:44px}#trickStudio .acts .go{font-size:24px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #trickStudio header{right:auto;width:46vw;padding-bottom:8px;background:none}
+ #trickStudio .deck{width:46vw;top:auto;right:auto;padding-top:0;background:none}
+ #trickStudio:before{content:'';position:absolute;inset:0 44vw 0 0;background:linear-gradient(90deg,#0a1022d6,#0a1022a8 62%,transparent);pointer-events:none}
+ #trickStudio .stage{left:46vw}
+}

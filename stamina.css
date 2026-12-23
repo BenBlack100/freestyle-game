@@ -1,0 +1,33 @@
+#bank,#breaker{display:none}
+[data-stamina=live] footer{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;column-gap:1px}
+[data-stamina=live] #timing,[data-stamina=live] nav{grid-column:1/-1;justify-self:center}
+[data-stamina=live] #feedback{grid-area:1/2;justify-self:stretch;align-self:stretch;display:grid;place-items:center;padding:3px 6px;font-size:14px;max-width:100%;overflow-wrap:anywhere}
+[data-stamina=live] #bank,[data-stamina=live] #breaker{display:flex;align-items:center;justify-content:center;gap:.4em;font:16px Line;text-transform:uppercase;height:44px;background:var(--key);color:var(--paper);white-space:nowrap;scale:1;border-radius:0}
+[data-stamina=live] #bank{grid-area:1/1}
+[data-stamina=live] #breaker{grid-area:1/3;color:var(--key);background:var(--live)}
+[data-stamina=live] #breaker:disabled{color:var(--quiet);background:var(--key);opacity:1;position:relative}
+[data-stamina=live] #breaker:disabled:after{content:'';position:absolute;bottom:0;left:0;width:var(--charge);height:3px;background:var(--paper)}
+#breaker kbd,#bank kbd{font:13px Line;color:inherit}
+[data-stamina=live] nav button{flex-direction:column;gap:2px;position:relative;line-height:1}
+[data-stamina=live] nav button b{display:none}
+[data-stamina=live] nav button:after{content:attr(data-cost);display:block;border:none;transform:none;height:1em;width:auto;font:13px/1 Line}
+[data-stamina=live] nav button.locked:before{display:none}
+[data-stamina=live] nav button.locked:after{content:'Locked'}
+@media(max-width:760px),(any-pointer:coarse){#breaker kbd,#bank kbd{display:none}}
+@media(max-width:760px){
+ [data-stamina=live] footer{grid-template-columns:22% 1fr 32%;column-gap:1px}
+ [data-stamina=live] #bank,[data-stamina=live] #breaker{font-size:14px}
+ [data-stamina=live] #board:not([hidden])~footer #feedback{max-width:100%;font-size:12px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ [data-stamina=live] footer{row-gap:4px;grid-template-columns:21% 1fr 21%}
+ [data-stamina=live] #feedback{align-self:end;justify-self:center;padding:4px 8px}
+ [data-stamina=live] #board:not([hidden])~footer #feedback{max-width:100%}
+}
+[data-stamina=live] nav button[data-cost=Locked]:disabled{opacity:1;color:var(--quiet)}
+@media(max-width:365px){[data-stamina=live] #bank,[data-stamina=live] #breaker{font-size:13px}}
+
+[data-stamina=live] #bank:disabled{opacity:1;color:var(--quiet)}
+[data-stamina=live] #bank:enabled:is(:active,:focus-visible){background:var(--live);color:var(--key)}
+[data-stamina=live] #breaker:enabled:is(:active,:focus-visible){background:var(--paper)}
+[data-stamina=live] nav button:enabled:not(.sel,:hover,:active,[data-flick])::after{color:var(--quiet)}

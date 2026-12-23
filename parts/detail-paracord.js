@@ -1,0 +1,1 @@
+var t={id:"detail-paracord",name:"Flecked cord laces",level:4,rarity:"Core",color:"#c8642f",trim:"#1d2126",laces:!0,build(r,c){let i=(l,s,e)=>Math.sin(e.y*260)*Math.cos(e.x*12.6)>.62?"#23262b":"#c8642f";return r.pair(c.laces({style:"criss",size:.0018,sides:7,finish:"cord",color:i,tips:"#b9b9b4",tipMetal:1}))}};export{t as default};

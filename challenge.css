@@ -1,0 +1,78 @@
+/* A friend's round. The same night fade, paint colours and lettering as the result. */
+#mate,#mateSkip,#mateSend,#mateNote,#mateName,#mateHome{
+ --type:"Avenir Next Condensed",Line,Arial,sans-serif;--paper:#fffdf2;--aqua:#45f2d1;--gold:#ffe352;letter-spacing:0;text-transform:none
+}
+:is(#mate,#mateName,#mateNote) button,#mateSkip,#mateSend,#mateHome{background:none;border:0;border-radius:0;padding:0;color:var(--paper);min-height:44px;min-width:44px;text-align:left;cursor:pointer;font-family:var(--type)}
+:is(#mate,#mateName,#mateNote) button:hover,:is(#mateSkip,#mateSend,#mateHome):hover{background:none;color:#fff}
+:is(#mate,#mateName,#mateNote) button:focus-visible,:is(#mateSkip,#mateSend,#mateHome):focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+body.mated :is(#home,header,#story){visibility:hidden!important}
+body.mated :is(#home,header,#story) *{visibility:hidden!important}
+#mate{
+ position:fixed;inset:auto 0 0;z-index:6;max-height:100%;overflow:auto;scrollbar-width:none;color:var(--paper);
+ display:flex;flex-direction:column;align-items:flex-start;
+ background:linear-gradient(transparent,#070b14b0 90px,#070b14f0 230px);
+ padding:96px max(6vw,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left))
+}
+#mate[hidden],#mateSkip[hidden],#mateSend[hidden],#mateHome[hidden],#mate [hidden]{display:none!important}
+#mate p{margin:0;font:600 20px/1.22 var(--type);text-wrap:balance;max-width:30ch}
+#mate .by:empty,#mate .say:empty,#mate ul:empty,#mate strong:empty{display:none}
+#mate h2{margin:0 0 4px;font:calc(clamp(44px,14vw,84px)/var(--long,1))/.98 Match;letter-spacing:-.03em;text-transform:uppercase;overflow-wrap:anywhere;color:var(--paper)}
+#mate strong{font:clamp(72px,23vw,132px)/.92 Match;font-weight:normal;letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums;margin:.02em 0 .12em -.03em}
+#mate ul{list-style:none;margin:8px 0 0;padding:0}
+#mate li{font:600 18px/1.32 var(--type)}
+#mate li b{font-weight:800;font-style:italic;color:var(--aqua);margin-right:.5em}
+#mate .go{display:flex;flex-direction:column;align-items:flex-start;margin-top:12px}
+#mate .main{font:clamp(38px,11.4vw,60px)/1 Match;letter-spacing:-.025em;text-transform:uppercase;color:var(--aqua);min-height:58px}
+#mate .main:after,#mateSend:after{
+ content:'';display:inline-block;width:.68em;height:.52em;margin-left:.32em;background:currentColor;
+ clip-path:polygon(0 44%,77% 44%,48% 11%,57% 2%,100% 50%,57% 98%,48% 89%,77% 56%,0 56%)
+}
+#mate .other{font:italic 800 25px/1 var(--type)}
+#mate .home{font:600 18px/1 var(--type);color:#c9ced8}
+/* While they play, one way past it, where the thumb already is. */
+#mateSkip{
+ position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 76px);
+ padding:0 14px;font:italic 800 23px/44px var(--type);text-align:center;white-space:nowrap;text-shadow:0 1px 3px #0a1022e6,0 0 12px #0a1022b3
+}
+body.paused #mateSkip,body:not([data-stage=live]) #mateSkip{display:none}
+body[data-mate=play] #round{visibility:hidden}
+#mateSend b{font:inherit;color:var(--gold);margin-left:.45em;font-variant-numeric:tabular-nums}
+#mateSend span{text-align:left}
+#mateNote button{font:inherit;color:var(--aqua);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
+/* The name, asked once. */
+#mateName{
+ width:100vw;max-width:none;margin:auto 0 0;border:0;color:var(--paper);background:linear-gradient(transparent,#070b14 74px);
+ padding:92px max(6vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left))
+}
+#mateName::backdrop{background:#070b14b8}
+#mateName label{display:block;font:italic 800 28px/1.05 var(--type)}
+#mateName input{display:block;width:100%;height:62px;margin:4px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--gold);caret-color:var(--gold);font:46px/62px Match,var(--type);letter-spacing:-.025em}
+#mateName input::placeholder{color:#ffffff6b;opacity:1}
+#mateName :is(input,textarea):focus{outline:none}
+#mateName [data-way=copy] input{display:none}
+#mateName textarea{display:block;width:100%;margin:12px 0 4px;padding:0;border:0;background:none;color:var(--paper);font:17px/1.35 Arial,sans-serif;resize:none;word-break:break-all}
+#mateName textarea[hidden]{display:none}
+#mateName p{margin:2px 0 8px;font:600 17px/1.25 var(--type);color:#c9ced8}
+#mateName div{display:flex;align-items:center;gap:26px}
+#mateName .main{font:clamp(34px,10vw,54px)/1 Match;letter-spacing:-.025em;text-transform:uppercase;color:var(--aqua);min-height:54px}
+#mateName [data-way=copy] .main{display:none}
+#mateName .other{font:600 19px/1 var(--type)}
+#mateHome{display:block;font:italic 700 19px/1.1 var(--type);text-shadow:0 1px 3px #0a1022e6,0 0 12px #0a102299;pointer-events:auto}
+@media(orientation:portrait) and (max-height:665px){
+ #mate{padding-top:70px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #mate strong{font-size:66px}#mate p{font-size:18px}#mate li{font-size:15px}#mate li b{margin-right:.35em}
+ #mate .main{min-height:48px}#mate .home{min-height:44px}
+}
+@media(orientation:landscape){
+ #mate{inset:0 auto 0 0;width:min(78vw,760px);height:100%;justify-content:safe center;background:linear-gradient(90deg,#070b14f5 42%,#070b14b8 72%,transparent);padding-top:14px;padding-bottom:14px}
+ #mate h2{font-size:calc(clamp(34px,5vw,70px)/var(--long,1))}#mate strong{font-size:clamp(52px,8vw,120px)}
+ #mate .main,#mateName .main{font-size:clamp(30px,3.2vw,56px)}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #mate p,#mate li{font-size:16px}#mate .go{margin-top:4px;flex-direction:row;align-items:center;gap:22px}#mate .main{min-height:44px}
+ #mate .other{font-size:20px}
+ #mateSkip{bottom:2px;font-size:18px}
+ #mateName{padding-top:40px}
+}
+/* The last ghost gesture of the round must not sit on the result. */
+body[data-stage=result] #gestureInk{visibility:hidden}

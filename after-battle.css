@@ -1,0 +1,11 @@
+/* From the winner to the menu: one short dip to dark, and the menu comes up out of it. */
+#battleOver{position:fixed;inset:0;z-index:40;background:#05080c;opacity:0;visibility:hidden;transition:opacity .34s ease-out,visibility 0s .34s}
+#battleOver.on{opacity:1;visibility:visible;transition:opacity .16s ease-in}
+#battleOver.cut{transition:none}
+/* One line at a time on the first screen. */
+#homeNews:not([hidden])~:is(#mateHome,#mateSend,#mateNote),#homeNews:not([hidden])~#homeGoal small{display:none!important}
+#homeNews::after{content:'';flex:none;width:8px;height:8px;margin-left:9px;border:solid;border-width:2px 2px 0 0;rotate:45deg}
+/* The level fills up in its corner, then the bar goes again. */
+#xpMeter[data-gain]{min-width:84px;justify-content:flex-end!important;padding-bottom:9px!important}
+#xpMeter[data-gain] i{display:block!important;height:4px!important;background:#ffe352}
+#xpMeter[data-gain]::before{content:'';position:absolute;left:0;bottom:0;width:100%;height:4px;background:#ffffff47}

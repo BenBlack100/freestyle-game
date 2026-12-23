@@ -1,0 +1,1 @@
+var r={id:"ball-4freestyle-control-v3",name:"Control V3 White Noise",level:14,rarity:"Rare",color:"#e4e7ee",trim:"#17191b",build(l){let e=l.ball({rough:1,finish:"leather"});return e[0].o.tile=.0062,e}};export{r as default};

@@ -1,0 +1,68 @@
+/* The page after a battle. Lettering over the real picture, no boxes. */
+#gain{--say:"Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif}
+/* ---- after a battle ---- */
+#result[data-gain] :is(#xpReport,#courtWin,#loopAim){display:none}
+#result[data-gain]>*{flex:none}
+body #result[data-gain] #loopPrize b{font-size:30px}
+#gain :is(p,button){transition:opacity .25s}
+#gain .later{opacity:0;pointer-events:none}
+#gain{margin:.7rem 0 .2rem;color:#fffdf2;font-family:var(--say);text-align:left}
+#gain[hidden],#gain [hidden]{display:none!important}
+#gain .rank{display:flex;align-items:baseline;gap:14px}
+#gain .rank b{font:italic 800 34px/1 var(--say);letter-spacing:-.025em;transform-origin:left bottom}
+#gain .rank span{font:italic 700 22px/1 var(--say);color:#ffe352;font-variant-numeric:tabular-nums}
+#gain .bar{height:7px;margin:7px 0 0;overflow:hidden;background:#ffffff38;transform:skewX(-20deg);transform-origin:left bottom}
+#gain .bar i{display:block;height:100%;background:#ffe352;transform-origin:left;transform:scaleX(0)}
+#gain p{margin:9px 0 0;font:600 18px/1.2 var(--say)}
+#gain p:empty{display:none}
+#result #gain button{display:block;min-height:44px;padding:0;background:none;border:0;border-radius:0;box-shadow:none;color:#45f2d1;font:italic 800 23px/44px var(--say);letter-spacing:-.01em;text-transform:none}
+#gain .next{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:end}
+#gain figure{margin:0;min-width:0}
+#gain .kit>span,#gain .court img{display:block;width:100%;height:clamp(84px,15.5vh,140px)}
+#gain canvas{display:block;width:100%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 9px #000a)}
+#gain .court img{object-fit:cover;-webkit-mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 16%,#000 78%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 16%,#000 78%,#0000);mask-composite:intersect}
+#gain figcaption b{display:block;font:italic 800 22px/1.02 var(--say);letter-spacing:-.015em}
+#gain figcaption small{display:block;font:600 17px/1.15 var(--say);color:#dfe2e8;margin-top:1px}
+/* Kit names can take two lines here. Leave them the room. */
+@media(max-width:600px) and (max-height:880px){#gain .kit>span,#gain .court img{height:88px}}
+/* With the scores of a full battle above it, the rest gives way so Rematch stays on the screen. */
+@media(max-width:600px) and (max-height:880px){
+ #result:not([data-early]):has(#rows:not(:empty)) :is(#gain .kit>span,#gain .court img){height:46px}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain{margin-top:.35rem}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain .next{margin-top:4px}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain figcaption b{font-size:18px}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain figcaption small{font-size:15px}
+ #result:not([data-early]):has(#rows:not(:empty))[data-gain] #rematch{margin-block:0}
+}
+@media(max-width:600px) and (max-height:680px),(max-width:350px) and (max-height:700px){
+ #result:not([data-early]):has(#rows:not(:empty)) #gain .next{display:none}
+ #result:not([data-early]):has(#rows:not(:empty)) #loopPrize :is(svg,.pickGlyph){display:none}
+ #result:not([data-early]):has(#rows:not(:empty))[data-gain] #loopPrize{display:flex!important;align-items:baseline;gap:8px;margin:0!important;padding:0!important}
+ #result:not([data-early]):has(#rows:not(:empty))[data-gain] #loopPrize[hidden]{display:none!important}
+}
+@media(max-width:600px) and (min-width:351px) and (max-height:800px){
+ #result:not([data-early]):has(#rows:not(:empty)) :is(#gain .kit>span,#gain .court img){display:none}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain .rank b{font-size:28px}
+ #result:not([data-early]):has(#rows:not(:empty)) #gain p{margin-top:2px}
+ #result:not([data-early]):has(#rows:not(:empty))[data-gain] #loopPrize{margin:0;padding:0}
+}
+@media(prefers-reduced-motion:no-preference){#result:not([hidden]) #gain{animation:settleIn .26s .34s ease-out both}}
+@media(max-height:680px),(max-width:350px){
+ #result[data-gain]>label{display:none}
+ body #result[data-gain] #loopPrize{margin:2px 0;padding:0}body #result[data-gain] #loopPrize b{font-size:23px}#result[data-gain] #loopPrize span{font-size:15px}
+ #gain p{text-wrap:pretty}#result #gain button{font-size:20px;line-height:36px;min-height:36px;padding:0}
+ #gain{margin-top:.35rem}#gain .rank b{font-size:27px}#gain .rank span{font-size:18px}
+ #gain .kit>span,#gain .court img{height:72px}
+ #gain p{margin-top:5px;font-size:16px}#gain figcaption b{font-size:18px}#gain figcaption small{font-size:15px}
+ #gain .next{margin-top:5px;gap:10px}
+ /* What was earned and the way to wear it share a line, and the pictures give a little. */
+ #gain{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+ #gain :is(.rank,.bar,.next){grid-column:1/-1}#gain p{margin-top:0}
+ #result:has(#rows:not(:empty)) :is(#gain .kit>span,#gain .court img){height:44px}
+ #result:has(#rows:not(:empty)) #gain .next{grid-template-columns:1fr 1fr}#result:has(#rows:not(:empty)) #gain figcaption b{font-size:15px}
+ #result[data-gain] #rows small,#result[data-gain] #rows em{white-space:nowrap}
+ #result[data-gain] #rematch{margin-block:0}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #gain .kit>span,#gain .court img{height:54px}#gain .rank b{font-size:21px}#gain .rank span{font-size:16px}
+}

@@ -1,0 +1,80 @@
+/* The court is the picture. Type and one wide control sit on a soft shade. */
+#creator{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#f8f7f2;overflow:hidden;touch-action:none;font:600 14px/1.15 Arial,Helvetica,sans-serif;--mint:#8af5ca;--pad:max(18px,env(safe-area-inset-left))}
+#creator::backdrop{background:none}
+body.making #home,body.making>header{visibility:hidden}
+#creator button{min-height:44px;min-width:44px;background:none;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;transition:color .12s,opacity .12s}
+#creator button:active{transform:none;opacity:.6}
+#creator button:disabled{opacity:.28}
+#creator :focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:3px}
+#crTop{position:absolute;inset:0 0 auto;display:flex;align-items:center;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 26px max(8px,env(safe-area-inset-left));background:linear-gradient(#070b10b8,transparent);pointer-events:none}
+#crTop button{width:44px;pointer-events:auto;display:grid;place-items:center}
+#crTop svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#crWho{flex:1;min-width:0;padding:0 6px;font:22px/1.1 Match;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px #0009}
+#crPanel{position:absolute;inset:auto 0 0;padding:46px 0 max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#070b10d9 34%,#070b10f5 72%)}
+#crHead{display:flex;align-items:baseline;gap:10px;padding:0 max(8px,env(safe-area-inset-right)) 0 var(--pad)}
+#crLabel{font:30px/1 Match;letter-spacing:-.02em;margin:0;text-transform:none;white-space:nowrap}
+#crValue{flex:1;min-width:0;color:var(--mint);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#creator #crHead button{padding:0 10px;color:#c9cdcf;font-size:13px}
+#crControl{height:104px;display:flex;align-items:center;padding:0 var(--pad)}
+#crControl>*{flex:1;min-width:0}
+/* The strip */
+.crStrip{position:relative;height:60px;touch-action:none;cursor:grab;--x:calc(16px + (100% - 32px)*var(--at))}
+.crStrip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.crStrip:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:0;border-radius:4px}
+.crStrip::before{content:'';position:absolute;inset:14px 15px;background:repeating-linear-gradient(90deg,#f8f7f2 0 2px,transparent 2px calc((100% - 2px)/40));
+ -webkit-mask:radial-gradient(90px 60px at calc(100%*var(--at)) 50%,#000 18%,#0005 80%);mask:radial-gradient(90px 60px at calc(100%*var(--at)) 50%,#000 18%,#0005 80%)}
+.crStrip::after{content:'';position:absolute;left:var(--x);top:4px;bottom:4px;width:8px;margin-left:-4px;border-radius:4px;background:var(--mint);box-shadow:0 0 0 5px #070b10,0 2px 10px #000;transition:scale .14s}
+.crStrip[data-held]{cursor:grabbing}
+.crStrip[data-held]::after{scale:1.35 1.12}
+.crStrip[data-paint]::before{inset:18px 8px;border-radius:12px;background:var(--ramp);-webkit-mask:none;mask:none}
+.crStrip[data-paint]::after{width:12px;margin-left:-6px;border-radius:6px;background:#fff;box-shadow:0 0 0 3px #070b10,0 2px 9px #000}
+.crBars{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -8px}
+.crBars .crStrip{height:44px}
+.crBars .crStrip[data-paint]::before{inset:14px 8px}
+/* Rows that slide sideways and fade at the edge */
+.crOptions,.crSwatches,#crFields,#crRail,#crNames{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;position:relative}
+.crOptions::-webkit-scrollbar,.crSwatches::-webkit-scrollbar,#crFields::-webkit-scrollbar,#crRail::-webkit-scrollbar,#crNames::-webkit-scrollbar{display:none}
+.crOptions{gap:0;margin:0 calc(-1*var(--pad));padding:0 calc(var(--pad) - 10px);-webkit-mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 22px calc(100% - 34px),transparent)}
+#creator .crOptions button{flex:none;min-width:46px;padding:0 10px;height:60px;font:23px/1 Match;letter-spacing:-.01em;white-space:nowrap;color:#a4a9ad}
+#creator button[aria-pressed=true]{color:var(--mint)}
+.crSwatches{gap:2px;margin:0 -7px}
+#creator .crSwatches button,.crAny{flex:none;width:44px;height:44px;display:grid;place-items:center;position:relative}
+.crSwatches button::before,.crAny::before{content:'';width:30px;height:30px;border-radius:50%;background:var(--dye);box-shadow:inset 0 0 0 1px #ffffff2e;transition:scale .14s}
+.crSwatches button[aria-pressed=true]::before{box-shadow:0 0 0 3px #070b10,0 0 0 5px var(--mint);scale:.92}
+.crAny::before{background:conic-gradient(#e0504a,#e3c043,#62b551,#43b6b3,#476fd6,#ab50c6,#e0504a)}
+.crAny input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.crAny:has(input:focus-visible){outline:2px solid var(--mint);border-radius:3px}
+.crText{width:100%;height:60px;border:0;border-radius:0;background:none;color:#fff;caret-color:var(--mint);font:34px/1 Match;letter-spacing:-.02em;padding:0;user-select:text;-webkit-user-select:text}
+.crText::placeholder{color:#7f868b}
+#creator .crText:focus-visible{outline:none;box-shadow:inset 0 -3px var(--mint)}
+#crFields{padding:0 calc(var(--pad) - 9px);height:44px}
+#crFields button{flex:none;min-width:44px;padding:0 9px;color:#b7bcbf;white-space:nowrap}
+#crFoot{display:flex;align-items:center;gap:8px;padding-right:max(14px,env(safe-area-inset-right));margin-top:2px}
+#crRail{flex:1;min-width:0;gap:2px;padding:0 calc(var(--pad) - 10px);-webkit-mask:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+#creator #crRail button{flex:none;min-width:46px;padding:0 10px;height:52px;font:19px/1 Match;letter-spacing:.005em;white-space:nowrap;color:#dfe2e2}
+#creator #crRail button[aria-pressed=true]{color:var(--mint)}
+#creator #crDone,#creator #crPlay,#creator #crYes{background:#f8f7f2;color:#0b1015;font:700 15px Arial,sans-serif;padding:0 20px;height:46px}
+/* Saved players */
+#crNames{gap:24px;padding:0 var(--pad)}
+#creator #crNames button{flex:none;height:64px;font:38px/1 Match;letter-spacing:-.025em;white-space:nowrap;color:#a4a9ad}
+#creator #crNames button[aria-pressed=true]{color:#fff}
+#creator #crNames .crAdd{color:var(--mint)}
+#crNote{margin:0;padding:0 var(--pad);min-height:20px;color:#c9cdcf;font-size:14px}
+#crActs{display:flex;align-items:center;gap:20px;padding:18px var(--pad) 8px}
+#crActs button:not(#crPlay){padding:0 2px;min-width:44px}
+#creator #crPlay{margin-right:auto;min-width:104px}
+#crAsk{padding:10px var(--pad) 14px}
+#crAsk p{font:28px/1.1 Match;letter-spacing:-.015em;margin:0 0 18px;max-width:22ch;overflow-wrap:anywhere}
+#crAsk div{display:flex;gap:26px;align-items:center}
+#crSay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+@media(hover:hover){#creator button:enabled:hover{background:none;color:#fff}#creator #crDone:hover,#creator #crPlay:hover,#creator #crYes:hover{color:#0b1015;background:var(--mint)}}
+@media(max-width:350px),(orientation:portrait) and (max-height:620px){
+ #crPanel{padding-top:34px}#crLabel{font-size:24px}#crControl{height:92px}#creator .crOptions button{font-size:20px}#creator #crRail button{font-size:17px;height:46px}
+ #creator #crDone{padding:0 14px}#creator #crNames button{font-size:32px;height:54px}#crActs{gap:14px;padding-top:12px}
+}
+@media(orientation:landscape){
+ #crPanel{inset:0 auto 0 0;width:clamp(320px,47vw,540px);display:flex;flex-direction:column;justify-content:flex-end;padding:52px 28px max(10px,env(safe-area-inset-bottom)) env(safe-area-inset-left);background:linear-gradient(90deg,#070b10f2 62%,#070b10b0 84%,transparent)}
+ #crTop{right:auto;width:clamp(320px,47vw,540px);padding-right:34px;background:none;z-index:1}
+}
+@media(orientation:landscape) and (min-height:560px){#crPanel{justify-content:center}}
+@media(prefers-reduced-motion:reduce){#creator *,#creator *::before,#creator *::after{transition:none}}

@@ -1,0 +1,25 @@
+/* The meetup scenes: one line of words over the real picture, nothing else. */
+#meet{position:fixed;inset:0;z-index:6;pointer-events:none;color:#fffef6;--say:"Avenir Next Condensed","Arial Narrow",Line,Arial,sans-serif}
+#meet[hidden]{display:none}
+#meetSay{position:absolute;left:0;right:0;width:min(88vw,620px);margin:0 auto;top:max(9.5vh,calc(env(safe-area-inset-top) + 60px));text-align:center;
+ font:700 clamp(19px,min(5.9vw,3.1vh),30px)/1.12 var(--say);letter-spacing:-.008em;text-wrap:balance;text-shadow:0 1px 2px #000b,0 1px 12px #000a;opacity:0;transition:opacity .16s}
+#meetSay[data-on]{opacity:1}
+#meetSay b{display:block;font:italic 800 .72em/1 var(--say);letter-spacing:0;color:#ffe352;margin-bottom:.3em}
+#meetSay b:empty{display:none}
+/* In the corner where the judges' Skip is, clear of the home icon and of what is said. */
+#meetSkip{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));margin:0;font:600 15px/1 var(--say);opacity:0;transition:opacity .5s;text-shadow:0 1px 3px #000c}
+#meetSkip[data-on]{opacity:.9}
+#meetDark{position:absolute;inset:0;background:#0b0c0d;opacity:0}
+/* While a scene runs the controls step out of the way and come back softly. */
+:is(nav,#loop,#status,#board,#votes,#call,#floorCall,#loopTip,#gestureInk,footer,#intro,#homeDay){transition:opacity .28s}
+body[data-meet=scene] :is(nav,#loop,#status,#board,#votes,#call,#floorCall,#loopTip,#gestureInk,footer,#intro){opacity:0!important;pointer-events:none!important}
+body[data-meet=scene] :is(#cam,#pause,#skipIntro,#faceOff,#matchTitle){visibility:hidden}
+body[data-meet=scene]::after,body[data-meet=scene]::before{opacity:0!important}
+/* On its side there is no wall over his head, so the caption goes under the feet. */
+@media(orientation:landscape){#meetSay{top:auto;bottom:max(8.5vh,calc(env(safe-area-inset-bottom) + 20px));font-size:clamp(19px,5.6vh,34px)}}
+/* While somebody speaks, that is all there is to read up there. */
+#loopActs{transition:opacity .16s}
+body:has(#meetSay[data-on]) #loopActs{opacity:0;pointer-events:none;transition:none}
+/* One lands for good: its name stands behind him and they say the rest. */
+body[data-meet=won] #loopCard{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#meetSay,#meetSkip{transition:none}}

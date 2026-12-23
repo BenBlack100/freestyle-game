@@ -1,0 +1,78 @@
+#inventory{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:0;background:transparent;border:0;outline:0;color:#f8f7f2;touch-action:none;overflow:hidden;font:14px/1.1 Arial,Helvetica,sans-serif;--selected:#8af5ca}
+#inventory::backdrop{background:transparent}
+body:has(#inventory[open]) #home,body:has(#inventory[open])>header{visibility:hidden}
+#inventory section{position:absolute;inset:auto 0 0;padding:52px max(5vw,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));background:linear-gradient(#0a0c1000,#0a0c10c4 44px,#0a0c10f2 104px,#0a0c10fb);pointer-events:none}
+#inventory section>*{pointer-events:auto}
+#inventory button{min-height:44px;cursor:pointer;background:none;color:inherit;font:700 14px/1 Arial,sans-serif;letter-spacing:-.03em;-webkit-tap-highlight-color:transparent}
+#inventory button:focus{outline:0}
+#inventory button:focus-visible{outline:2px solid var(--selected);outline-offset:-3px}
+.fitTitle,.fitAction,#fitTabs,#fitChoices{display:flex;align-items:center;justify-content:space-between}
+#inventory h2{font:900 italic clamp(25px,7vw,36px)/1 Arial,sans-serif;letter-spacing:-.06em;text-transform:none;margin:0}
+#fitRank{font-size:12px;color:#c3c6cb;margin-left:10px;margin-right:auto;white-space:nowrap}
+#inventory #fitClose{font:28px/1 Arial;width:44px;margin-right:-10px}
+#inventory #fitZoom{font-size:13px;min-width:66px;color:#d9dbde}
+#fitZoom[aria-pressed=true],#fitTabs button[aria-pressed=true]{color:var(--selected)}
+#fitTabs{margin-top:2px;gap:11px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;flex-shrink:0}
+#fitTabs::-webkit-scrollbar{display:none}
+#fitTabs button{flex:none;padding:0}
+#fitTabs button{color:#b9bdc4;transition:color .15s}
+#fitTabs button[aria-pressed=true]{font-weight:900;font-style:italic}
+#fitGroups{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;flex-shrink:0}
+#fitGroups::-webkit-scrollbar{display:none}
+#inventory #fitGroups button{flex:none;padding:0;color:#9da2aa;font-size:13px;letter-spacing:-.02em}
+#inventory #fitGroups button[aria-pressed=true]{color:#fff;text-decoration:underline 2px var(--selected);text-underline-offset:6px}
+#fitChoices{margin:2px 0 10px;gap:8px;justify-content:flex-start;overflow-x:auto;position:relative;touch-action:pan-x;scrollbar-width:none}
+#fitChoices::-webkit-scrollbar{display:none}
+#fitChoices button{position:relative;flex:0 0 53px;height:82px;display:flex;align-items:center;flex-direction:column;justify-content:flex-start;gap:3px;text-align:center;font:700 11px/1.2 Arial,sans-serif;color:#c3c6cb;padding:6px 0 0}
+#fitChoices :is(svg,canvas,img){width:100%;height:56px;object-fit:contain;opacity:.82;transform:scale(.88);transition:transform .22s cubic-bezier(.2,.9,.3,1.3),opacity .15s;filter:drop-shadow(0 5px 5px #0009)}
+#fitChoices canvas{width:min(66px,118%);height:60px;margin:-2px 0}
+#fitChoices button[aria-pressed=true]{color:var(--selected)}
+#fitChoices button[aria-pressed=true] :is(svg,canvas,img){opacity:1;transform:scale(1.2) translateY(-1px)}
+#fitChoices button[data-locked=true][aria-pressed=false] :is(svg,canvas,img){opacity:.5}
+#fitChoices button[data-wait=true] :is(svg,canvas,img){animation:fitWait .7s ease-in-out infinite alternate}
+@keyframes fitWait{to{opacity:.35}}
+#fitChoices button[data-worn=true]::after{content:'✓';font:900 14px/1 Arial;color:var(--selected)}
+#fitCut{display:flex;align-items:center;gap:7px;margin:-8px 0 2px;color:#9da2aa;font:700 13px/1 Arial,sans-serif;letter-spacing:-.02em}
+#fitCut[hidden]{display:none}
+#fitCut i{font-style:normal;color:#6d727a}
+#inventory #fitCut button{padding:0;color:#9da2aa;font-size:13px;letter-spacing:-.02em}
+#inventory #fitCut button[aria-pressed=true]{color:#fff;text-decoration:underline 2px var(--selected);text-underline-offset:6px}
+.fitAction{min-height:50px;gap:6px}
+.fitAction strong,.fitAction small{display:block}
+.fitAction strong{font:900 italic clamp(20px,6vw,28px)/1 Arial,sans-serif;letter-spacing:-.05em}
+.fitAction small{font-size:12px;color:#c3c6cb;margin-top:5px}
+#inventory #fitEquip{font:900 italic 18px/1 Arial,sans-serif;background:var(--selected);color:#07130f;width:34%;min-width:104px;height:48px;flex-shrink:0;clip-path:polygon(5% 9%,34% 4%,71% 7%,100% 1%,98% 30%,96% 61%,97% 92%,68% 95%,31% 92%,0 99%,3% 70%,2% 38%)}
+#inventory #fitEquip:active{transform:scale(.96)}
+#inventory #fitEquip:disabled{background:none;clip-path:none;color:#c3c6cb;cursor:default;opacity:1;text-transform:uppercase;font:700 12px/1 Arial,sans-serif;text-align:right;letter-spacing:.02em}
+@media(hover:hover){
+ #inventory #fitEquip:enabled:hover{background:#b6ffe3}
+ #fitTabs button:hover,#fitChoices button:hover{color:white}
+ #fitChoices button:hover :is(svg,canvas,img){opacity:1}
+}
+@media(prefers-reduced-motion:reduce){#fitChoices :is(svg,canvas,img),#fitTabs button{transition:none}}
+@media(orientation:landscape){
+ #inventory section{inset:0 auto 0 0;width:clamp(302px,44vw,478px);display:flex;flex-direction:column;justify-content:center;padding:12px 5vw 12px max(3vw,env(safe-area-inset-left));background:linear-gradient(90deg,#0a0c10f5 62%,#0a0c10b0 86%,#0a0c1000)}
+ #fitChoices{margin:20px 0 26px;flex-wrap:wrap;overflow-y:auto;touch-action:pan-y;align-content:flex-start;row-gap:15px}
+ #fitChoices button{flex-basis:calc(25% - 6px);height:88px}
+ #fitChoices :is(svg,canvas,img){height:64px}
+ #inventory h2{font-size:clamp(24px,3.6vw,44px)}
+}
+@media(max-height:470px) and (orientation:landscape){
+ #inventory section{padding-block:5px}
+ #fitTabs{margin-top:0}
+ #fitChoices{margin:3px 0 7px;row-gap:4px}
+ #fitChoices button{height:70px;padding-top:4px}
+ #fitChoices :is(svg,canvas,img){height:48px}
+ .fitAction strong{font-size:19px}
+}
+@media(max-width:355px),(max-width:740px) and (orientation:landscape){
+ #fitTabs button{font-size:12px}
+ #inventory h2{font-size:23px}
+ #fitRank{margin-left:6px}
+}
+#openWardrobe{-webkit-tap-highlight-color:transparent}
+@media(orientation:portrait){
+ #fitChoices{gap:4px}
+ #fitChoices button{flex-basis:clamp(44px,calc((100% - 20px)/6),75px)}
+ #fitChoices:has(button:nth-child(7)) button{flex-basis:clamp(40px,calc((100% - 24px)/7),70px)}
+}
