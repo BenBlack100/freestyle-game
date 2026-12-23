@@ -1771,6 +1771,8 @@ body:has(#loopTricks[open]) :is(#loop,#status,header,footer){visibility:hidden}
 
 #loopTricks .join{margin-left:auto;margin-right:18px;font:italic 700 22px/44px var(--type);color:var(--gold);min-height:44px}
 #loopTricks .join[hidden]{display:none}
+/* The name behind him is the answer to a right swipe. Nothing else speaks over it. */
+body[data-lesson-yes] #loopCard{visibility:hidden}
 
 /* From the winner to the menu: one short dip to dark, and the menu comes up out of it. */
 #battleOver{position:fixed;inset:0;z-index:40;background:#05080c;opacity:0;visibility:hidden;transition:opacity .34s ease-out,visibility 0s .34s}

@@ -193,3 +193,5 @@ body:has(#loopTricks[open]) :is(#loop,#status,header,footer){visibility:hidden}
 
 #loopTricks .join{margin-left:auto;margin-right:18px;font:italic 700 22px/44px var(--type);color:var(--gold);min-height:44px}
 #loopTricks .join[hidden]{display:none}
+/* The name behind him is the answer to a right swipe. Nothing else speaks over it. */
+body[data-lesson-yes] #loopCard{visibility:hidden}
