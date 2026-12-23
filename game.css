@@ -1642,7 +1642,7 @@ body[data-loop]:not([data-loop=free]) footer #feedback{visibility:hidden}
 body[data-loop=free] #loopCard{bottom:calc(var(--deck,150px) + 32px)}
 body[data-loop-demo] #loopCard{bottom:max(56px,calc(var(--deck,150px) - 34px))}
 /* A lesson is shown with nothing written over it. */
-body[data-loop-demo][data-loop=learn] :is(#loopCard,#loopMode){visibility:hidden}
+body[data-loop-demo][data-loop=learn] #loopCard{visibility:hidden}
 /* Somebody new is told that this is the part to watch. */
 body[data-newcomer][data-loop-demo][data-loop=learn] #loopCard{visibility:visible}
 body[data-newcomer] #loopCard{text-align:center}
@@ -1773,6 +1773,11 @@ body:has(#loopTricks[open]) :is(#loop,#status,header,footer){visibility:hidden}
 #loopTricks .join[hidden]{display:none}
 /* The name behind him is the answer to a right swipe. Nothing else speaks over it. */
 body[data-lesson-yes] #loopCard{visibility:hidden}
+/* Learning a trick: the way back to all of them, where a phone keeps its way back. */
+body[data-loop=learn] #loopMode{margin:5px 0 0 -4px;padding:0 17px 0 13px;border-radius:22px;background:#8dffd6;color:#0a1022;font-size:23px;line-height:40px;height:40px;min-height:40px;text-shadow:none}
+body[data-loop=learn] #loopMode:before{content:'';display:inline-block;width:9px;height:9px;margin:0 7px 2px 3px;border:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+body[data-loop=learn] #loopMode:after{display:none}
+body[data-loop=learn] #loopMode:active{background:#fff}
 
 /* From the winner to the menu: one short dip to dark, and the menu comes up out of it. */
 #battleOver{position:fixed;inset:0;z-index:40;background:#05080c;opacity:0;visibility:hidden;transition:opacity .34s ease-out,visibility 0s .34s}
