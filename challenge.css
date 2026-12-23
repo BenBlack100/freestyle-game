@@ -21,12 +21,16 @@ body.mated :is(#home,header,#story) *{visibility:hidden!important}
 #mate ul{list-style:none;margin:8px 0 0;padding:0}
 #mate li{font:600 18px/1.32 var(--type)}
 #mate li b{font-weight:800;font-style:italic;color:var(--aqua);margin-right:.5em}
+#mate .pals{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}#mate .pals:empty{display:none}
+#mate .pals button{font:italic 800 27px/48px var(--type);color:var(--gold);min-height:48px}
 #mate .go{display:flex;flex-direction:column;align-items:flex-start;margin-top:12px}
 #mate .main{font:clamp(38px,11.4vw,60px)/1 Match;letter-spacing:-.025em;text-transform:uppercase;color:var(--aqua);min-height:58px}
 #mate .main:after,#mateSend:after{
  content:'';display:inline-block;width:.68em;height:.52em;margin-left:.32em;background:currentColor;
  clip-path:polygon(0 44%,77% 44%,48% 11%,57% 2%,100% 50%,57% 98%,48% 89%,77% 56%,0 56%)
 }
+/* The menu's arrow is for its own .go. */
+#mate .go::after{content:none}
 #mate .other{font:italic 800 25px/1 var(--type)}
 #mate .home{font:600 18px/1 var(--type);color:#c9ced8}
 /* While they play, one way past it, where the thumb already is. */

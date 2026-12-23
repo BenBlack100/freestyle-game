@@ -120,3 +120,5 @@ body[data-rival-wait] #destinations{opacity:0;pointer-events:none;transition-dur
 #rivalWait{position:absolute;left:0;right:0;bottom:calc(max(3.4vh,env(safe-area-inset-bottom)) + 40px);margin:0;text-align:center;font:italic 800 30px/1 "Avenir Next Condensed",Line,Arial,sans-serif;color:#fff;text-shadow:0 1px 5px #080d13cc;animation:rivalWait 1.1s ease-in-out infinite alternate}
 #rivalWait[hidden]{display:none}
 @keyframes rivalWait{from{opacity:.45}to{opacity:1}}
+/* A friend is calling. It comes above everything else on the menu. */
+#destinations #mateAsks:not([hidden]){color:#ffd658}
