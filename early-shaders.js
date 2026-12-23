@@ -74,7 +74,15 @@ globalThis.acEarly=(()=>{
  // a question to the graphics side is itself a wait.
  async function settled(most){
   const until=performance.now()+most,done=gl.getExtension('KHR_parallel_shader_compile')?.COMPLETION_STATUS_KHR
-  if(!done)return
+  if(!done){
+   // Most Android phones can not be asked whether a shader is made. A flag put in the queue
+   // behind them all can: when it comes up, they are.
+   if(!gl.fenceSync||!ready.size||gl.isContextLost())return
+   const flag=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()
+   while(flag&&performance.now()<until&&!gl.isContextLost()&&gl.getSyncParameter(flag,gl.SYNC_STATUS)!==gl.SIGNALED)await new Promise(ok=>setTimeout(ok,16))
+   if(flag)gl.deleteSync(flag)
+   step('made');return
+  }
   for(const [p] of [...ready.values()]){
    while(!gl.isContextLost()&&!gl.getProgramParameter(p,done)){if(performance.now()>until)return;await new Promise(ok=>setTimeout(ok,16))}
   }

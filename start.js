@@ -74,6 +74,9 @@ const net=(()=>{
  const files=globalThis.acFiles||null,plain=!files||!!(globalThis.navigator&&navigator.webdriver)||!!window.acControlled
  const has=name=>!plain&&!!files[name],stamped=name=>has(name)?name+'?v='+files[name]:name
  let brotli=false,first=false,shelf=null,avif=Promise.resolve(false)
+ // Somebody saving data, on a very slow line or on a phone with little memory: the half
+ // width pictures stay (index.html decides, before the film is asked for).
+ const lean=!!globalThis.acLean
  if(!plain){
   try{new DecompressionStream('brotli');brotli=true}catch{}
   try{first=!Object.keys(localStorage).some(k=>k.startsWith('aircourt.')&&!k.startsWith('aircourt.opening'))}catch{}
@@ -84,10 +87,62 @@ const net=(()=>{
  }
  // A shelf that does not answer is left alone.
  const kept=url=>!shelf?null:Promise.race([shelf.then(s=>s&&s.match(url,{ignoreVary:true})),new Promise(ok=>setTimeout(ok,400))]).catch(()=>null)
+ // A line that breaks or goes quiet half way through a file: ask for the rest of it, not
+ // for all of it again. Each file is named by its content, so the rest always fits.
+ async function dependable(url,options){
+  const signal=options.signal,pause=ms=>new Promise(ok=>setTimeout(ok,ms))
+  let at=0,goes=0,cut,answer,reader
+  const ask=async()=>{
+   cut=new AbortController();const stop=()=>cut.abort();signal?.addEventListener('abort',stop,{once:true})
+   const slow=setTimeout(stop,12000)
+   try{return await fetch(url,{credentials:'same-origin',...options,signal:cut.signal,...(at?{headers:{Range:`bytes=${at}-`}}:{})})}finally{clearTimeout(slow)}
+  }
+  const again=async error=>{
+   if(signal?.aborted||++goes>5)throw error
+   if(navigator.onLine===false)await Promise.race([new Promise(ok=>addEventListener('online',ok,{once:true})),pause(8000)])
+   await pause(Math.min(4000,500*2**goes))
+  }
+  for(;;)try{answer=await ask();break}catch(error){
+   // Somebody who has been here before has most of it already, so do not keep them waiting.
+   if(navigator.serviceWorker?.controller&&(goes||navigator.onLine===false))throw error
+   await again(error)
+  }
+  if(!answer.ok||!answer.body)return answer
+  reader=answer.body.getReader()
+  const body=new ReadableStream({
+   async pull(out){
+    for(;;)try{
+     let quiet
+     const {done,value}=await Promise.race([reader.read(),new Promise((_,no)=>{quiet=setTimeout(()=>no(Error(url+' went quiet')),10000)})]).finally(()=>clearTimeout(quiet))
+     if(done){out.close();return}
+     at+=value.byteLength;goes=0;out.enqueue(value);return
+    }catch(error){
+     cut.abort()
+     try{
+      for(;;){
+       await again(error)
+       try{
+        const more=await ask()
+        if(more.status===206&&Number(/bytes (\d+)/.exec(more.headers.get('content-range'))?.[1])===at){reader=more.body.getReader();net.resumed++;break}
+        // This host does not send the rest of a file. Read past what is here already.
+        if(!more.ok)throw Error(url+' '+more.status)
+        reader=more.body.getReader();let skip=at
+        while(skip>0){const {done,value}=await reader.read();if(done)throw Error(url+' is shorter now');if(value.byteLength>skip){at+=value.byteLength-skip;out.enqueue(value.subarray(skip));skip=0;return}skip-=value.byteLength}
+        break
+       }catch(next){error=next}
+      }
+     }catch(last){out.error(last);return}
+    }
+   },
+   cancel(){cut.abort()}
+  })
+  return new Response(body,{status:200,headers:answer.headers})
+ }
  async function raw(name,options={}){
   const url=stamped(name)
-  if(has(name)&&!first){const found=await kept(url);if(found)return found}
-  const file=await fetch(url,{credentials:'same-origin',...options})
+  // A worker is only there after a first game has opened, so there is something to find.
+  if(has(name)&&(!first||navigator.serviceWorker?.controller)){const found=await kept(url);if(found)return found}
+  const file=has(name)?await dependable(url,options):await fetch(url,{credentials:'same-origin',...options})
   if(!file.ok||!file.body)throw Error(name+' '+file.status)
   if(has(name)&&shelf){const copy=file.clone();shelf.then(s=>s?s.put(url,copy):copy.body.cancel()).catch(()=>{})}
   return file
@@ -118,15 +173,20 @@ const net=(()=>{
   if(!/\.webp$/.test(name)||plain||!await avif)return name
   const half=name.replace('.webp','.first.avif'),small=name.replace('.webp','.avif')
   if(full)whole.add(name)
-  if(first&&!whole.has(name)&&has(half)){halves.add(name);return half}
+  if((first||lean)&&!whole.has(name)&&has(half)){halves.add(name);return half}
   return has(small)?small:name
  }
  async function fetchPicture(name,options,full){
   const chosen=await pictureName(name,full)
-  return {chosen,blob:await(await raw(chosen,options)).blob()}
+  try{return {chosen,blob:await(await raw(chosen,options)).blob()}}catch(error){
+   // No signal, and the full picture never got here last time: the half one did.
+   const half=name.replace('.webp','.first.avif'),found=has(half)&&chosen!==half&&await kept(stamped(half))
+   if(!found)throw error
+   halves.add(name);return {chosen:half,blob:await found.blob()}
+  }
  }
  return {
-  plain,open,raw,forget,halves,stamped,has,brotli:()=>brotli,first:()=>first,
+  lean,resumed:0,plain,open,raw,forget,halves,stamped,has,brotli:()=>brotli,first:()=>first,
   // Asked for early, so it is on its way while the court is being built.
   // On its way to the shelf, so the swap itself is quick.
   warm:name=>pictureName(name,true).then(raw).then(file=>file.blob()).catch(()=>{}),
@@ -191,6 +251,24 @@ function courtReady(){
  // The film stays until the first scene is drawn, then melts into it.
  if(!film?.hold())loading.hidden=true
  window.ready=true
+ offline()
+}
+// The next visit opens without a signal. After the first lesson is under way, so it never
+// shares the line with what is being waited for.
+function offline(){
+ const sw=navigator.serviceWorker;if(!sw)return
+ if(globalThis.acNoWorker){sw.getRegistrations().then(all=>all.forEach(w=>w.unregister())).catch(()=>{});return}
+ if(net.plain&&!globalThis.acTryWorker||location.protocol!=='https:'&&!/^(localhost|127\.)/.test(location.hostname))return
+ setTimeout(async()=>{
+  try{
+   await sw.register('sw.js',{updateViaCache:'none'});await sw.ready
+   // What the page was made of came before there was anybody to keep it.
+   const shelf=await caches.open('freestyle-shell'),base=new URL('./',location.href).href
+   const names=performance.getEntriesByType('resource').filter(e=>e.name.startsWith(base)&&!/\.mp4(\?|$)/.test(e.name)&&(e.initiatorType!=='fetch'||!/\?v=/.test(e.name)||/shaders/.test(e.name))).map(e=>e.name)
+   for(const n of new Set([base,...names]))if(!await shelf.match(n)){const a=await fetch(n,{credentials:'same-origin',priority:'low'}).catch(()=>null);if(a?.ok)await shelf.put(n,a)}
+   globalThis.acOffline=true
+  }catch{}
+ },globalThis.acTryWorker?0:20000)
 }
 function startupError(e){const err=e?.error;courtError('Couldn’t start the game. Try Safari or Chrome.',String(e?.message||err?.message||'script')+' '+String(err?.stack||'').slice(0,500))}
 window.addEventListener('error',startupError)
