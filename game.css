@@ -2097,6 +2097,8 @@ body:has(#homeScreen[open]) :is(#home,header){visibility:hidden}
  #destinations[data-group=home]{display:flex;flex-flow:row wrap;justify-content:center;align-items:flex-end}
  #destinations[data-group=home]>*{flex:0 0 100%}
  #destinations[data-group=home] #mateAsks{order:1}
+ /* Somebody is waiting: as easy to hit as Battle. */
+ #destinations[data-group=home] #mateAsks:not([hidden]){flex:0 0 min(100%,400px);min-height:56px;border-radius:28px;background:#ffd658;color:#14120a;text-shadow:none;text-align:center;justify-content:center;padding:0 18px}
  #destinations[data-group=home] #selection{order:1}
  #destinations[data-group=home] #todayRival:not([hidden]){order:2;height:44px;min-width:0;font-size:20px;color:#ffd658}
  #destinations[data-group=home] #battleGo{order:3;margin:4px 0 12px}
@@ -2129,8 +2131,8 @@ body:has(#homeScreen[open]) :is(#home,header){visibility:hidden}
  #mate{align-items:center;text-align:center}
  #mate .pals{justify-content:center}
  #mate .go{align-items:center;width:100%}
- #mate .main{width:min(100%,400px);border-radius:37px;background:var(--aqua);color:#07130f;min-height:64px;font-size:clamp(30px,8.6vw,42px);text-align:center;padding:0 18px}
- #mate .main:hover{background:var(--aqua);color:#07130f}
+ #mate .main{width:min(100%,400px);border-radius:37px;background:#8af5ca;color:#07130f;min-height:64px;font-size:clamp(30px,8.6vw,42px);text-align:center;padding:0 18px}
+ #mate .main:hover{background:#8af5ca;color:#07130f}
  #mate .main::after{content:none}
  #mate :is(.other,.home){text-align:center}
 }
