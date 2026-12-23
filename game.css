@@ -474,6 +474,11 @@ body[data-stage=home] #xpMeter :is(span,small),body[data-stage=home] #sound[data
 
 /* A small phone on its side has no room for the line as well as the choices. */
 @media(max-height:360px){#destinations[data-group=home]:not([data-new]) #selection>#homeGoal{display:none!important}}
+/* The battle begins when the other player is here. */
+body[data-rival-wait] #destinations{opacity:0;pointer-events:none;transition-duration:.2s}
+#rivalWait{position:absolute;left:0;right:0;bottom:calc(max(3.4vh,env(safe-area-inset-bottom)) + 40px);margin:0;text-align:center;font:italic 800 30px/1 "Avenir Next Condensed",Line,Arial,sans-serif;color:#fff;text-shadow:0 1px 5px #080d13cc;animation:rivalWait 1.1s ease-in-out infinite alternate}
+#rivalWait[hidden]{display:none}
+@keyframes rivalWait{from{opacity:.45}to{opacity:1}}
 
 /* The original title remains the plain-text fallback until the new one exists. */
 #intro:has(+ #matchTitle),body.paused #matchTitle{display:none}
@@ -1183,7 +1188,7 @@ body.paused #pickInk{visibility:hidden}
 #pickShade::before{content:'';position:absolute;left:-210px;top:-52px;width:420px;height:104px;background:radial-gradient(closest-side,#0a10225c,#0a102200)}
 #pickWord b{translate:-50% 0;font-size:17px;opacity:.9}
 #pickWord .now{font-size:17px;opacity:.72}
-#pickTip b{translate:-50% 0;font-size:22px}
+#pickTip b{translate:-50% 0;font-size:min(22px,5.6vw)}
 #pickRound>div{position:absolute;left:0;top:0;width:0;animation:pickSee .22s calc(var(--k)*28ms) backwards}
 /* A long name takes two lines, so it stays on its own side of him. */
 #pickRound b{position:absolute;translate:-50% 0;top:29px;font-size:18px;width:max-content;max-width:104px;white-space:normal;text-align:center;line-height:1}
@@ -1636,6 +1641,11 @@ body[data-loop=free] #loopCard{bottom:calc(var(--deck,150px) + 32px)}
 body[data-loop-demo] #loopCard{bottom:max(56px,calc(var(--deck,150px) - 34px))}
 /* A lesson is shown with nothing written over it. */
 body[data-loop-demo][data-loop=learn] :is(#loopCard,#loopMode){visibility:hidden}
+/* Somebody new is told that this is the part to watch. */
+body[data-newcomer][data-loop-demo][data-loop=learn] #loopCard{visibility:visible}
+body[data-newcomer] #loopCard{text-align:center}
+body[data-newcomer] #loopCard #loopWords strong{font-size:min(36px,8.6vw)}
+body[data-newcomer] #loopPips{justify-content:center}
 body:is([data-loop-demo],[data-loop=learn]) #call{display:none!important}
 body:is([data-loop-demo],[data-loop-offer]) footer{opacity:0;pointer-events:none;transition:opacity .2s}
 #loopTip{

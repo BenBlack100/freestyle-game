@@ -33,7 +33,7 @@ body.paused #pickInk{visibility:hidden}
 #pickShade::before{content:'';position:absolute;left:-210px;top:-52px;width:420px;height:104px;background:radial-gradient(closest-side,#0a10225c,#0a102200)}
 #pickWord b{translate:-50% 0;font-size:17px;opacity:.9}
 #pickWord .now{font-size:17px;opacity:.72}
-#pickTip b{translate:-50% 0;font-size:22px}
+#pickTip b{translate:-50% 0;font-size:min(22px,5.6vw)}
 #pickRound>div{position:absolute;left:0;top:0;width:0;animation:pickSee .22s calc(var(--k)*28ms) backwards}
 /* A long name takes two lines, so it stays on its own side of him. */
 #pickRound b{position:absolute;translate:-50% 0;top:29px;font-size:18px;width:max-content;max-width:104px;white-space:normal;text-align:center;line-height:1}

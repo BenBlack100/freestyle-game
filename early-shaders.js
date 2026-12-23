@@ -110,7 +110,9 @@ globalThis.acEarly=(()=>{
   // What this phone used last time, or what a first visit uses.
   // Some are wanted only by somebody who has been here before.
   let first=all.first,more=all.soon;try{const [mark,list]=JSON.parse(localStorage.getItem(KEEP));more=more.concat(all.again||[]);if(mark===stamp&&list.length>20)first=list}catch{}
-  after=more.filter(i=>!first.includes(i))
+  // A battle draws its own things: those first, whoever is playing.
+  if(/[?&]mode=battle/.test(location.search))more=((all.battle||[])[/[?&]court=/.test(location.search)?1:0]||[]).concat(more)
+  after=[...new Set(more)].filter(i=>!first.includes(i))
   let from=performance.now()
   for(const i of first){ask(i);if(performance.now()-from>10){await new Promise(ok=>setTimeout(ok));from=performance.now()}}
   step('asked')

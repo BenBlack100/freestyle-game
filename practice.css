@@ -65,6 +65,11 @@ body[data-loop=free] #loopCard{bottom:calc(var(--deck,150px) + 32px)}
 body[data-loop-demo] #loopCard{bottom:max(56px,calc(var(--deck,150px) - 34px))}
 /* A lesson is shown with nothing written over it. */
 body[data-loop-demo][data-loop=learn] :is(#loopCard,#loopMode){visibility:hidden}
+/* Somebody new is told that this is the part to watch. */
+body[data-newcomer][data-loop-demo][data-loop=learn] #loopCard{visibility:visible}
+body[data-newcomer] #loopCard{text-align:center}
+body[data-newcomer] #loopCard #loopWords strong{font-size:min(36px,8.6vw)}
+body[data-newcomer] #loopPips{justify-content:center}
 body:is([data-loop-demo],[data-loop=learn]) #call{display:none!important}
 body:is([data-loop-demo],[data-loop-offer]) footer{opacity:0;pointer-events:none;transition:opacity .2s}
 #loopTip{
