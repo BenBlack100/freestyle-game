@@ -23,6 +23,14 @@
 #film .name{z-index:1;inset:auto 0 calc(max(5vh,env(safe-area-inset-bottom)) + 68px);text-align:center;white-space:nowrap;font:min(21.6vw,17vh)/.94 Match;letter-spacing:-.045em;text-indent:-.045em;color:#fff;text-shadow:none}
 #film .wait{z-index:1;inset:auto max(7vw,calc(50vw - 230px)) max(5vh,env(safe-area-inset-bottom));color:#fff;text-shadow:none}
 #film[data-ask] .wait{opacity:0;transition:opacity .2s}
+/* The way in, for somebody new. */
+#film video.walk[data-on]{opacity:1}
+#film[data-walk] :is(.dusk,.name){opacity:0;transition:opacity .35s}
+#film[data-hold] .wait{opacity:1;transition:opacity .3s}
+#film .tells{inset:auto;left:0;right:0;top:max(9.5vh,calc(env(safe-area-inset-top) + 60px));width:min(88vw,620px);margin:0 auto;text-align:center;opacity:0;font:700 clamp(19px,min(5.9vw,3.1vh),30px)/1.12 Line,Arial;letter-spacing:-.008em;text-wrap:balance;text-shadow:0 1px 2px #000b,0 1px 12px #000a}
+@keyframes firstTell{0%{opacity:0}4%,96%{opacity:1}100%{opacity:0}}
+#film::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .17s}
+#film[data-dip]::after{opacity:1}
 #loading .start{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;cursor:pointer;color:#fff;font:30px/1 Line;display:flex;align-items:flex-end;justify-content:center;padding:0 0 max(5vh,env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:firstAsk 1.1s .1s ease-in-out infinite alternate both}
 @keyframes firstAsk{from{opacity:.55}to{opacity:1}}
 #film .says{font:26px/1 Line}

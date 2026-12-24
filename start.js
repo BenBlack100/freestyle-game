@@ -355,7 +355,8 @@ const seen=net.plain?Promise.resolve():new Promise(ok=>requestAnimationFrame(ok)
   if(failedLoad)return
   // The people of the first scene. The game asks for them the moment it runs, but it
   // takes a while to start running, and the line would stand idle.
-  if(!net.plain){for(const name of ['people.pack.bin',...net.first()?[]:['women.pack.bin']])net.early(name);for(const name of ['skin','mask','hair','normal'])net.early('people-'+name+'.webp')}
+  // A new player walks in on film, so they have time.
+  if(!net.plain&&!film?.walks()){for(const name of ['people.pack.bin',...net.first()?[]:['women.pack.bin']])net.early(name);for(const name of ['skin','mask','hair','normal'])net.early('people-'+name+'.webp')}
   if(hisPictures)for(const part of ['color','normal','rough','eye'])soon('ben-'+part)
   film?.step?.('heads')
   const game=code&&await code
